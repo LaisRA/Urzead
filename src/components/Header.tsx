@@ -47,8 +47,11 @@ export function Header({
   const [isPlayingMp3, setIsPlayingMp3] = useState(false);
   const [usingSynthFallback, setUsingSynthFallback] = useState(false);
 
-  // Player YouTube invisível em segundo plano (começa DESLIGADO por padrão; sem autoplay)
-  const [youtubeMounted, setYoutubeMounted] = useState(false);
+  // Mini player flutuante do YouTube (visível para contabilizar visualizações; usuário pode esconder quando quiser)
+  const [youtubeMounted, setYoutubeMounted] = useState(true);
+  const [miniPlayerHidden, setMiniPlayerHidden] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
   const [isPlayingYoutube, setIsPlayingYoutube] = useState(false);
   const isPlayingYoutubeRef = useRef(false);
   isPlayingYoutubeRef.current = isPlayingYoutube;
@@ -179,10 +182,11 @@ export function Header({
     musicTipDismissedRef.current = true;
     setShowMobileMusicTip(false);
 
-    // Modo YouTube em segundo plano (música completa em loop sem abrir o reprodutor)
+    // Modo YouTube com mini player visível (contabiliza visualização e pode ser escondido pelo usuário)
     if (youtubeEmbedUrl) {
       if (!youtubeMounted) {
         setYoutubeMounted(true);
+        setMiniPlayerHidden(false);
         setIsPlayingYoutube(true);
         return;
       }
@@ -191,6 +195,7 @@ export function Header({
         enviarComandoYoutube('pauseVideo');
         setIsPlayingYoutube(false);
       } else {
+        setMiniPlayerHidden(false);
         enviarComandoYoutube('playVideo');
         setIsPlayingYoutube(true);
       }
@@ -431,34 +436,6 @@ export function Header({
           </div>
         </div>
 
-        {/*
-          Player do YouTube mantido invisível fora da tela para tocar apenas o áudio
-          da faixa completa em loop, sem abrir nenhuma janela do reprodutor.
-        */}
-        {youtubeEmbedUrl && youtubeMounted && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed -left-[9999px] top-0 h-[200px] w-[200px] overflow-hidden opacity-0"
-          >
-            <iframe
-              ref={youtubeIframeRef}
-              title={MUSICA_NOME}
-              src={youtubeEmbedUrl}
-              tabIndex={-1}
-              onLoad={() => {
-                const win = youtubeIframeRef.current?.contentWindow;
-                if (!win) return;
-                win.postMessage(JSON.stringify({ event: 'listening' }), YOUTUBE_EMBED_ORIGIN);
-                if (isPlayingYoutubeRef.current) {
-                  enviarComandoYoutube('playVideo');
-                }
-              }}
-              allow="autoplay; encrypted-media"
-              referrerPolicy="strict-origin-when-cross-origin"
-              className="h-full w-full border-0"
-            />
-          </div>
-        )}
       </div>
 
       {/* Faixa compacta de progresso no mobile (<= 768px): "0 de 4 categorias votadas" + barra gradiente */}
@@ -550,6 +527,116 @@ export function Header({
               className="mascot-gradient h-[2.5px] w-full origin-left opacity-80"
             />
           </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Mini player flutuante do YouTube (mantém o iframe vivo ao esconder para não cortar o áudio) */}
+      {youtubeEmbedUrl && youtubeMounted && (
+        <aside
+          aria-label={MUSICA_NOME}
+          aria-hidden={miniPlayerHidden}
+          className={
+            miniPlayerHidden
+              ? 'pointer-events-none fixed -left-[9999px] bottom-0 w-[248px] opacity-0 sm:w-[280px]'
+              : 'fixed bottom-3 right-3 z-40 w-[248px] overflow-hidden rounded-2xl bg-white/95 text-[#0f172a] shadow-[0_20px_48px_-14px_rgba(27,98,174,0.34)] ring-1 ring-[#1b62ae]/15 backdrop-blur-xl transition-all duration-300 dark:bg-[#131e33]/95 dark:text-[#f8fafc] dark:shadow-[0_22px_50px_-14px_rgba(0,0,0,0.82)] dark:ring-white/10 sm:bottom-5 sm:right-5 sm:w-[280px]'
+          }
+        >
+          <div className="mascot-gradient h-[2.5px] w-full" aria-hidden="true" />
+
+          <div className="flex items-center justify-between gap-2 px-2.5 py-1.5">
+            <div className="flex min-w-0 items-center gap-1.5">
+              <i
+                className={`bi bi-vinyl-fill shrink-0 text-xs text-[#1b62ae] dark:text-[#fcbb31] ${
+                  isPlayingYoutube ? 'vinyl-spin' : 'opacity-80'
+                }`}
+                aria-hidden="true"
+              />
+              <span className="truncate text-[11px] font-semibold text-[#0f172a] dark:text-[#f8fafc]">
+                {MUSICA_NOME}
+              </span>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-1">
+              <a
+                href={YOUTUBE_MUSIC_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t.openInYouTube}
+                title={t.openInYouTube}
+                tabIndex={miniPlayerHidden ? -1 : 0}
+                className="inline-flex h-6 w-6 items-center justify-center rounded-full text-xs text-[#475569] transition-colors hover:bg-[#e8f0fa] hover:text-[#1b62ae] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1b62ae] dark:text-[#cbd5e1] dark:hover:bg-white/10 dark:hover:text-white"
+              >
+                <i className="bi bi-youtube" aria-hidden="true" />
+              </a>
+
+              <button
+                type="button"
+                onClick={() => setMiniPlayerHidden(true)}
+                aria-label={t.minimizePlayer}
+                title={t.minimizePlayer}
+                tabIndex={miniPlayerHidden ? -1 : 0}
+                className="inline-flex h-6 cursor-pointer items-center gap-1 rounded-full border-0 bg-[#f6f9fc] px-2 text-[10.5px] font-semibold text-[#1b62ae] transition-colors hover:bg-[#e8f0fa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1b62ae] dark:bg-[#1a2942] dark:text-[#f8fafc] dark:hover:bg-[#223656]"
+              >
+                <span>{t.hidePlayer}</span>
+                <i className="bi bi-chevron-down text-[10px]" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <div className="aspect-video w-full bg-black">
+            <iframe
+              ref={youtubeIframeRef}
+              title={MUSICA_NOME}
+              src={youtubeEmbedUrl}
+              tabIndex={miniPlayerHidden ? -1 : 0}
+              onLoad={() => {
+                const win = youtubeIframeRef.current?.contentWindow;
+                if (!win) return;
+                win.postMessage(JSON.stringify({ event: 'listening' }), YOUTUBE_EMBED_ORIGIN);
+                if (isPlayingYoutubeRef.current) {
+                  enviarComandoYoutube('playVideo');
+                }
+              }}
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="h-full w-full border-0"
+            />
+          </div>
+        </aside>
+      )}
+
+      {/* Botão discreto no canto inferior direito para reabrir o mini player quando escondido */}
+      <AnimatePresence>
+        {youtubeEmbedUrl && miniPlayerHidden && !showMobileMusicTip && (
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, y: 12, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.94 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            onClick={() => setMiniPlayerHidden(false)}
+            aria-label={t.showPlayer}
+            title={t.showPlayer}
+            className="fixed bottom-3 right-3 z-40 inline-flex h-9 cursor-pointer items-center gap-2 rounded-full border-0 bg-white/95 px-3 text-xs font-semibold text-[#1b62ae] shadow-[0_14px_32px_-10px_rgba(27,98,174,0.34)] ring-1 ring-[#1b62ae]/15 backdrop-blur-xl transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1b62ae] dark:bg-[#131e33]/95 dark:text-[#f8fafc] dark:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.8)] dark:ring-white/10 sm:bottom-5 sm:right-5"
+          >
+            <i
+              className={`bi bi-vinyl-fill text-sm text-[#1b62ae] dark:text-[#fcbb31] ${
+                isPlayingYoutube ? 'vinyl-spin' : ''
+              }`}
+              aria-hidden="true"
+            />
+            {isPlayingYoutube ? (
+              <span className="flex h-3 items-end gap-[2px]" aria-hidden="true">
+                <span className="eq-bar-1 h-full w-[2px] rounded-full bg-[#77a941]" />
+                <span className="eq-bar-2 h-full w-[2px] rounded-full bg-[#1b62ae] dark:bg-[#60a5fa]" />
+                <span className="eq-bar-3 h-full w-[2px] rounded-full bg-[#fcbb31]" />
+              </span>
+            ) : (
+              <i className="bi bi-youtube text-xs text-[#1b62ae] dark:text-[#fcbb31]" aria-hidden="true" />
+            )}
+            <i className="bi bi-chevron-up text-[10px] opacity-75" aria-hidden="true" />
+          </motion.button>
         )}
       </AnimatePresence>
     </>

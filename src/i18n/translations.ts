@@ -49,6 +49,7 @@ export interface UITranslations {
   playMusic: (name: string) => string;
   pauseMusic: (name: string) => string;
   minimizePlayer: string;
+  hidePlayer: string;
   showPlayer: string;
   openInYouTube: string;
   musicHintTitle: string;
@@ -124,6 +125,7 @@ export const TRADUCOES: Record<Idioma, UITranslations> = {
     playMusic: (name) => `Tocar música: ${name}`,
     pauseMusic: (name) => `Pausar música: ${name}`,
     minimizePlayer: 'Minimizar player (a música continua tocando)',
+    hidePlayer: 'Esconder',
     showPlayer: 'Mostrar player do YouTube',
     openInYouTube: 'Abrir no YouTube',
     musicHintTitle: 'Ouça enquanto vota',
@@ -202,6 +204,7 @@ export const TRADUCOES: Record<Idioma, UITranslations> = {
     playMusic: (name) => `Play music: ${name}`,
     pauseMusic: (name) => `Pause music: ${name}`,
     minimizePlayer: 'Minimize player (music keeps playing)',
+    hidePlayer: 'Hide',
     showPlayer: 'Show YouTube player',
     openInYouTube: 'Open on YouTube',
     musicHintTitle: 'Listen while you vote',
@@ -280,6 +283,7 @@ export const TRADUCOES: Record<Idioma, UITranslations> = {
     playMusic: (name) => `Reproducir música: ${name}`,
     pauseMusic: (name) => `Pausar música: ${name}`,
     minimizePlayer: 'Minimizar reproductor (la música sigue sonando)',
+    hidePlayer: 'Ocultar',
     showPlayer: 'Mostrar reproductor de YouTube',
     openInYouTube: 'Abrir en YouTube',
     musicHintTitle: 'Escucha al votar',
@@ -358,6 +362,7 @@ export const TRADUCOES: Record<Idioma, UITranslations> = {
     playMusic: (name) => `เล่นเพลง: ${name}`,
     pauseMusic: (name) => `หยุดเพลงชั่วคราว: ${name}`,
     minimizePlayer: 'ย่อเครื่องเล่น (เพลงยังเล่นต่อเนื่อง)',
+    hidePlayer: 'ซ่อน',
     showPlayer: 'แสดงเครื่องเล่น YouTube',
     openInYouTube: 'เปิดใน YouTube',
     musicHintTitle: 'ฟังระหว่างโหวต',

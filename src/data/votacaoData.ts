@@ -57,7 +57,7 @@ export function obterYoutubeEmbedUrl(youtubeUrl: string): string | null {
 
   const params = new URLSearchParams({
     enablejsapi: '1',
-    autoplay: '1',
+    autoplay: '0',
     loop: '1',
     playlist: videoId,
     playsinline: '1',
