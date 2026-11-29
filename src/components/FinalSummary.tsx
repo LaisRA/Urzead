@@ -106,12 +106,6 @@ export function FinalSummary({
     [textoSemUrl, t.shareCallToAction, shareUrl]
   );
 
-  const xShareHref = `https://x.com/intent/tweet?text=${encodeURIComponent(
-    `${textoSemUrl}\n${t.shareCallToAction}`
-  )}&url=${encodeURIComponent(shareUrl)}`;
-
-  const whatsappShareHref = `https://wa.me/?text=${encodeURIComponent(textoCompartilhamento)}`;
-
   const mostrarFeedbackCopiado = () => {
     setCopiado(true);
     if (copyTimerRef.current !== null) {
@@ -377,26 +371,6 @@ export function FinalSummary({
               />
               <span>{imagemSalva ? t.imageSaved : t.downloadCardImage}</span>
             </button>
-
-            <a
-              href={xShareHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[32px] items-center gap-1 rounded-full border-0 bg-white px-3 py-1 text-[11px] font-semibold text-[#1b62ae] shadow-[0_6px_18px_-8px_rgba(15,23,42,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e8f0fa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1b62ae] dark:bg-[#131e33] dark:text-[#f8fafc] dark:shadow-[0_8px_22px_-10px_rgba(0,0,0,0.55)] dark:hover:bg-[#1a2942] sm:min-h-[38px] sm:gap-1.5 sm:px-4 sm:py-2 sm:text-xs"
-            >
-              <i className="bi bi-twitter-x text-[11px] sm:text-xs" aria-hidden="true" />
-              <span>{t.shareOnX}</span>
-            </a>
-
-            <a
-              href={whatsappShareHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[32px] items-center gap-1 rounded-full border-0 bg-white px-3 py-1 text-[11px] font-semibold text-[#1b62ae] shadow-[0_6px_18px_-8px_rgba(15,23,42,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e8f0fa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1b62ae] dark:bg-[#131e33] dark:text-[#f8fafc] dark:shadow-[0_8px_22px_-10px_rgba(0,0,0,0.55)] dark:hover:bg-[#1a2942] sm:min-h-[38px] sm:gap-1.5 sm:px-4 sm:py-2 sm:text-xs"
-            >
-              <i className="bi bi-whatsapp text-[11px] sm:text-xs" aria-hidden="true" />
-              <span>{t.shareOnWhatsApp}</span>
-            </a>
 
             <button
               type="button"
