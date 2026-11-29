@@ -51,6 +51,9 @@ export interface UITranslations {
   minimizePlayer: string;
   showPlayer: string;
   openInYouTube: string;
+  musicHintTitle: string;
+  musicHintPlay: string;
+  musicHintCloseAria: string;
   lightMode: string;
   darkMode: string;
   changeLanguage: string;
@@ -119,6 +122,9 @@ export const TRADUCOES: Record<Idioma, UITranslations> = {
     minimizePlayer: 'Minimizar player (a música continua tocando)',
     showPlayer: 'Mostrar player do YouTube',
     openInYouTube: 'Abrir no YouTube',
+    musicHintTitle: 'Ouça a música enquanto vota',
+    musicHintPlay: 'Tocar',
+    musicHintCloseAria: 'Fechar aviso de música',
     lightMode: 'Ativar modo claro',
     darkMode: 'Ativar modo escuro',
     changeLanguage: 'Selecionar idioma',
@@ -190,6 +196,9 @@ export const TRADUCOES: Record<Idioma, UITranslations> = {
     minimizePlayer: 'Minimize player (music keeps playing)',
     showPlayer: 'Show YouTube player',
     openInYouTube: 'Open on YouTube',
+    musicHintTitle: 'Listen while you vote',
+    musicHintPlay: 'Play',
+    musicHintCloseAria: 'Close music tip',
     lightMode: 'Switch to light mode',
     darkMode: 'Switch to dark mode',
     changeLanguage: 'Select language',
@@ -261,6 +270,9 @@ export const TRADUCOES: Record<Idioma, UITranslations> = {
     minimizePlayer: 'Minimizar reproductor (la música sigue sonando)',
     showPlayer: 'Mostrar reproductor de YouTube',
     openInYouTube: 'Abrir en YouTube',
+    musicHintTitle: 'Escucha la música al votar',
+    musicHintPlay: 'Oír',
+    musicHintCloseAria: 'Cerrar aviso de música',
     lightMode: 'Activar modo claro',
     darkMode: 'Activar modo oscuro',
     changeLanguage: 'Seleccionar idioma',
@@ -332,6 +344,9 @@ export const TRADUCOES: Record<Idioma, UITranslations> = {
     minimizePlayer: 'ย่อเครื่องเล่น (เพลงยังเล่นต่อเนื่อง)',
     showPlayer: 'แสดงเครื่องเล่น YouTube',
     openInYouTube: 'เปิดใน YouTube',
+    musicHintTitle: 'เปิดเพลงฟังระหว่างโหวต',
+    musicHintPlay: 'เล่น',
+    musicHintCloseAria: 'ปิดคำแนะนำเพลง',
     lightMode: 'สลับเป็นโหมดสว่าง',
     darkMode: 'สลับเป็นโหมดมืด',
     changeLanguage: 'เลือกภาษา',

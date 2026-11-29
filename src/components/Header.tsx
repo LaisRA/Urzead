@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   MUSICA_NOME,
   MUSICA_URL,
@@ -54,6 +55,10 @@ export function Header({
 
   const [langMenuOpen, setLangMenuOpen] = useState(false);
 
+  // Popup minimalista no celular convidando a ouvir a música (fecha sozinho após poucos segundos)
+  const [showMobileMusicTip, setShowMobileMusicTip] = useState(false);
+  const musicTipDismissedRef = useRef(false);
+
   const usarMp3Direto = Boolean(MUSICA_URL.trim());
   const youtubeEmbedUrl = useMemo(
     () => (!usarMp3Direto ? obterYoutubeEmbedUrl(YOUTUBE_MUSIC_URL) : null),
@@ -78,6 +83,29 @@ export function Header({
       YOUTUBE_EMBED_ORIGIN
     );
   }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.innerWidth >= 768) return;
+
+    const showTimer = window.setTimeout(() => {
+      if (!musicTipDismissedRef.current && !isPlayingYoutubeRef.current) {
+        setShowMobileMusicTip(true);
+      }
+    }, 1100);
+
+    return () => window.clearTimeout(showTimer);
+  }, []);
+
+  useEffect(() => {
+    if (!showMobileMusicTip) return;
+
+    const autoCloseTimer = window.setTimeout(() => {
+      musicTipDismissedRef.current = true;
+      setShowMobileMusicTip(false);
+    }, 6500);
+
+    return () => window.clearTimeout(autoCloseTimer);
+  }, [showMobileMusicTip]);
 
   useEffect(() => {
     return () => {
@@ -142,7 +170,15 @@ export function Header({
     };
   }, [langMenuOpen]);
 
+  const handleDismissMusicTip = () => {
+    musicTipDismissedRef.current = true;
+    setShowMobileMusicTip(false);
+  };
+
   const handleToggleMusic = async () => {
+    musicTipDismissedRef.current = true;
+    setShowMobileMusicTip(false);
+
     // Modo YouTube em segundo plano (música completa em loop sem abrir o reprodutor)
     if (youtubeEmbedUrl) {
       if (!youtubeMounted) {
@@ -190,7 +226,8 @@ export function Header({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/90 shadow-[0_8px_28px_-14px_rgba(15,23,42,0.12)] backdrop-blur-xl transition-colors duration-200 dark:bg-[#0b1220]/90 dark:shadow-[0_10px_30px_-12px_rgba(0,0,0,0.65)]">
+    <>
+      <header className="sticky top-0 z-40 bg-white/90 shadow-[0_8px_28px_-14px_rgba(15,23,42,0.12)] backdrop-blur-xl transition-colors duration-200 dark:bg-[#0b1220]/90 dark:shadow-[0_10px_30px_-12px_rgba(0,0,0,0.65)]">
       {/* Tag <audio loop> mantida pronta caso um arquivo .mp3 direto seja configurado */}
       <audio
         ref={audioRef}
@@ -457,6 +494,64 @@ export function Header({
           style={{ width: `${progressoPercentual}%` }}
         />
       </div>
-    </header>
+      </header>
+
+      {/* Popup minimalista exclusivo para celular convidando a ouvir a música */}
+      <AnimatePresence>
+        {showMobileMusicTip && !isPlaying && (
+          <motion.div
+            role="status"
+            aria-live="polite"
+            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.96 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed bottom-4 left-1/2 z-40 w-[calc(100%-1.5rem)] max-w-[344px] -translate-x-1/2 overflow-hidden rounded-2xl bg-white/95 text-[#0f172a] shadow-[0_18px_40px_-12px_rgba(27,98,174,0.3)] ring-1 ring-[#1b62ae]/15 backdrop-blur-xl dark:bg-[#131e33]/95 dark:text-[#f8fafc] dark:shadow-[0_20px_44px_-12px_rgba(0,0,0,0.75)] dark:ring-white/10 md:hidden"
+          >
+            <div className="flex items-center gap-2.5 px-3 py-2.5">
+              <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#e8f0fa] text-[#1b62ae] dark:bg-[#1a2942] dark:text-[#fcbb31]">
+                <i className="bi bi-music-note-beamed text-sm" aria-hidden="true" />
+              </div>
+
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-xs font-semibold leading-tight text-[#0f172a] dark:text-[#f8fafc]">
+                  {t.musicHintTitle}
+                </p>
+                <p className="mt-0.5 truncate text-[10.5px] text-[#475569] dark:text-[#cbd5e1]">
+                  {MUSICA_NOME}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => void handleToggleMusic()}
+                className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full border-0 bg-[#1b62ae] px-3 text-[11px] font-semibold text-white transition-colors hover:bg-[#144d8a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1b62ae] dark:bg-[#2575cc] dark:hover:bg-[#1e63b0]"
+              >
+                <i className="bi bi-play-fill text-xs" aria-hidden="true" />
+                <span>{t.musicHintPlay}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleDismissMusicTip}
+                aria-label={t.musicHintCloseAria}
+                className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-xs text-[#475569] transition-colors hover:bg-slate-100 hover:text-[#0f172a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1b62ae] dark:text-[#cbd5e1] dark:hover:bg-white/10 dark:hover:text-white"
+              >
+                <i className="bi bi-x-lg text-[11px]" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* Linha sutil indicando fechamento automático */}
+            <motion.div
+              aria-hidden="true"
+              initial={{ scaleX: 1 }}
+              animate={{ scaleX: 0 }}
+              transition={{ duration: 6.5, ease: 'linear' }}
+              className="mascot-gradient h-[2.5px] w-full origin-left opacity-80"
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
