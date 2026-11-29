@@ -33,8 +33,13 @@ interface ModalSelection {
 }
 
 export default function App() {
-  // Tema padrão: Claro
-  const [isDark, setIsDark] = useState(false);
+  // Tema automático seguindo a preferência do dispositivo do usuário (Claro/Escuro)
+  const [isDark, setIsDark] = useState(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-color-scheme: dark)').matches
+      : false
+  );
+  const temaAlteradoManualmenteRef = useRef(false);
 
   // Idioma detectado automaticamente conforme a região/navegador do acesso
   const [idioma, setIdioma] = useState<Idioma>(() => detectarIdiomaNavegador());
@@ -89,6 +94,20 @@ export default function App() {
       root.classList.remove('dark');
     }
   }, [isDark]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const handlePreferenciaSistema = (event: MediaQueryListEvent) => {
+      if (!temaAlteradoManualmenteRef.current) {
+        setIsDark(event.matches);
+      }
+    };
+
+    mediaQuery.addEventListener('change', handlePreferenciaSistema);
+    return () => mediaQuery.removeEventListener('change', handlePreferenciaSistema);
+  }, []);
 
   useEffect(() => {
     const langMeta = IDIOMAS_DISPONIVEIS.find((item) => item.code === idioma);
@@ -310,7 +329,10 @@ export default function App() {
           isDark={isDark}
           idioma={idioma}
           t={t}
-          onToggleTheme={() => setIsDark((prev) => !prev)}
+          onToggleTheme={() => {
+            temaAlteradoManualmenteRef.current = true;
+            setIsDark((prev) => !prev);
+          }}
           onChangeIdioma={setIdioma}
           onIrParaProximaPendente={handleIrParaProximaPendente}
         />
