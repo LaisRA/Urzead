@@ -1,7 +1,8 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import type { CategoriaVotacao, ItemVotacao } from '../data/votacaoData';
 import type { UITranslations } from '../i18n/translations';
+import { gerarImagemEscolhasBlob } from '../utils/shareCardImage';
 import { ImageWithFallback } from './ImageWithFallback';
 
 interface FinalSummaryProps {
@@ -75,7 +76,17 @@ export function FinalSummary({
   onTentarReenviar,
 }: FinalSummaryProps) {
   const [copiado, setCopiado] = useState(false);
+  const [gerandoImagem, setGerandoImagem] = useState(false);
+  const [imagemSalva, setImagemSalva] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
+  const imageTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      if (imageTimerRef.current !== null) window.clearTimeout(imageTimerRef.current);
+    };
+  }, []);
 
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
 
@@ -111,25 +122,111 @@ export function FinalSummary({
     }, 3000);
   };
 
-  const handleCompartilhar = async () => {
-    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+  const mostrarFeedbackImagemSalva = () => {
+    setImagemSalva(true);
+    if (imageTimerRef.current !== null) {
+      window.clearTimeout(imageTimerRef.current);
+    }
+    imageTimerRef.current = window.setTimeout(() => {
+      setImagemSalva(false);
+    }, 3000);
+  };
+
+  const baixarBlobImagem = (blob: Blob) => {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'yoko-apasra-awards-2026-escolhas.png';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const copiarImagemParaAreaDeTransferencia = async (blob: Blob): Promise<boolean> => {
+    if (
+      typeof navigator !== 'undefined' &&
+      navigator.clipboard?.write &&
+      typeof ClipboardItem !== 'undefined'
+    ) {
       try {
-        await navigator.share({
-          title: 'Yoko Apasra Awards 2026',
-          text: `${textoSemUrl}\n${t.shareCallToAction}`,
-          url: shareUrl,
-        });
-        return;
-      } catch (err) {
-        if (err instanceof DOMException && err.name === 'AbortError') {
-          return;
-        }
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        return true;
+      } catch {
+        return false;
       }
     }
+    return false;
+  };
 
-    const ok = await copiarParaAreaDeTransferencia(textoCompartilhamento);
-    if (ok) {
-      mostrarFeedbackCopiado();
+  const handleCompartilhar = async () => {
+    if (gerandoImagem) return;
+    setGerandoImagem(true);
+
+    try {
+      const blob = await gerarImagemEscolhasBlob(categorias, votos, t);
+      const file = new File([blob], 'yoko-apasra-awards-2026-escolhas.png', {
+        type: 'image/png',
+      });
+
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+        const shareDataWithFile: ShareData = {
+          title: 'Yoko Apasra Awards 2026',
+          text: textoCompartilhamento,
+          files: [file],
+        };
+
+        if (typeof navigator.canShare === 'function' && navigator.canShare(shareDataWithFile)) {
+          try {
+            await navigator.share(shareDataWithFile);
+            return;
+          } catch (err) {
+            if (err instanceof DOMException && err.name === 'AbortError') {
+              return;
+            }
+          }
+        }
+
+        try {
+          baixarBlobImagem(blob);
+          mostrarFeedbackImagemSalva();
+          await navigator.share({
+            title: 'Yoko Apasra Awards 2026',
+            text: `${textoSemUrl}\n${t.shareCallToAction}`,
+            url: shareUrl,
+          });
+          return;
+        } catch (err) {
+          if (err instanceof DOMException && err.name === 'AbortError') {
+            return;
+          }
+        }
+      }
+
+      // Desktop / navegadores sem Web Share: salva a foto PNG e copia também para facilitar colar no X
+      baixarBlobImagem(blob);
+      await copiarImagemParaAreaDeTransferencia(blob);
+      mostrarFeedbackImagemSalva();
+    } catch {
+      const ok = await copiarParaAreaDeTransferencia(textoCompartilhamento);
+      if (ok) {
+        mostrarFeedbackCopiado();
+      }
+    } finally {
+      setGerandoImagem(false);
+    }
+  };
+
+  const handleBaixarFoto = async () => {
+    if (gerandoImagem) return;
+    setGerandoImagem(true);
+    try {
+      const blob = await gerarImagemEscolhasBlob(categorias, votos, t);
+      baixarBlobImagem(blob);
+      await copiarImagemParaAreaDeTransferencia(blob);
+      mostrarFeedbackImagemSalva();
+    } finally {
+      setGerandoImagem(false);
     }
   };
 
@@ -241,20 +338,46 @@ export function FinalSummary({
         >
           <motion.button
             type="button"
+            disabled={gerandoImagem}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             transition={{ duration: 0.15 }}
-            onClick={handleCompartilhar}
-            className="btn-shimmer inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-2 rounded-full border-0 bg-[#1b62ae] px-5 py-2 text-xs font-semibold tracking-wide text-white shadow-[0_14px_30px_-10px_rgba(27,98,174,0.62)] transition-colors duration-200 hover:bg-[#144d8a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1b62ae] dark:bg-[#2575cc] dark:text-white dark:shadow-[0_14px_30px_-12px_rgba(37,117,204,0.5)] dark:hover:bg-[#1e63b0] dark:focus-visible:outline-[#fcbb31] sm:min-h-[48px] sm:gap-2.5 sm:px-7 sm:py-3 sm:text-sm"
+            onClick={() => void handleCompartilhar()}
+            className="btn-shimmer inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-2 rounded-full border-0 bg-[#1b62ae] px-5 py-2 text-xs font-semibold tracking-wide text-white shadow-[0_14px_30px_-10px_rgba(27,98,174,0.62)] transition-colors duration-200 hover:bg-[#144d8a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1b62ae] disabled:opacity-70 dark:bg-[#2575cc] dark:text-white dark:shadow-[0_14px_30px_-12px_rgba(37,117,204,0.5)] dark:hover:bg-[#1e63b0] dark:focus-visible:outline-[#fcbb31] sm:min-h-[48px] sm:gap-2.5 sm:px-7 sm:py-3 sm:text-sm"
           >
             <i
-              className={copiado ? 'bi bi-check2 text-sm sm:text-base' : 'bi bi-share-fill text-xs sm:text-sm'}
+              className={
+                imagemSalva || copiado
+                  ? 'bi bi-check2 text-sm sm:text-base'
+                  : 'bi bi-share-fill text-xs sm:text-sm'
+              }
               aria-hidden="true"
             />
-            <span>{copiado ? t.shareCopied : t.shareVotesButton}</span>
+            <span>
+              {gerandoImagem
+                ? t.generatingImage
+                : imagemSalva
+                  ? t.imageSaved
+                  : copiado
+                    ? t.shareCopied
+                    : t.shareVotesButton}
+            </span>
           </motion.button>
 
           <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              disabled={gerandoImagem}
+              onClick={() => void handleBaixarFoto()}
+              className="inline-flex min-h-[32px] cursor-pointer items-center gap-1 rounded-full border-0 bg-white px-3 py-1 text-[11px] font-semibold text-[#1b62ae] shadow-[0_6px_18px_-8px_rgba(15,23,42,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e8f0fa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1b62ae] disabled:opacity-60 dark:bg-[#131e33] dark:text-[#f8fafc] dark:shadow-[0_8px_22px_-10px_rgba(0,0,0,0.55)] dark:hover:bg-[#1a2942] sm:min-h-[38px] sm:gap-1.5 sm:px-4 sm:py-2 sm:text-xs"
+            >
+              <i
+                className={imagemSalva ? 'bi bi-check2 text-xs sm:text-sm' : 'bi bi-download text-[11px] sm:text-xs'}
+                aria-hidden="true"
+              />
+              <span>{imagemSalva ? t.imageSaved : t.downloadCardImage}</span>
+            </button>
+
             <a
               href={xShareHref}
               target="_blank"

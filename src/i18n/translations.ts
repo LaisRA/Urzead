@@ -83,6 +83,10 @@ export interface UITranslations {
   shareCopyButton: string;
   shareOnX: string;
   shareOnWhatsApp: string;
+  shareCardSubtitle: string;
+  downloadCardImage: string;
+  generatingImage: string;
+  imageSaved: string;
   shareIntro: string;
   shareCallToAction: string;
   socialHeading: string;
@@ -122,7 +126,7 @@ export const TRADUCOES: Record<Idioma, UITranslations> = {
     minimizePlayer: 'Minimizar player (a música continua tocando)',
     showPlayer: 'Mostrar player do YouTube',
     openInYouTube: 'Abrir no YouTube',
-    musicHintTitle: 'Ouça a música enquanto vota',
+    musicHintTitle: 'Ouça enquanto vota',
     musicHintPlay: 'Tocar',
     musicHintCloseAria: 'Fechar aviso de música',
     lightMode: 'Ativar modo claro',
@@ -154,6 +158,10 @@ export const TRADUCOES: Record<Idioma, UITranslations> = {
     shareCopyButton: 'Copiar texto',
     shareOnX: 'Postar no X',
     shareOnWhatsApp: 'WhatsApp',
+    shareCardSubtitle: 'Minhas 4 escolhas',
+    downloadCardImage: 'Baixar foto',
+    generatingImage: 'Gerando foto...',
+    imageSaved: 'Foto salva!',
     shareIntro: 'Votei no Yoko Apasra Awards 2026!',
     shareCallToAction: 'Vote:',
     socialHeading: 'Redes oficiais da Yoko',
@@ -228,6 +236,10 @@ export const TRADUCOES: Record<Idioma, UITranslations> = {
     shareCopyButton: 'Copy text',
     shareOnX: 'Share on X',
     shareOnWhatsApp: 'WhatsApp',
+    shareCardSubtitle: 'My 4 picks',
+    downloadCardImage: 'Save image',
+    generatingImage: 'Creating image...',
+    imageSaved: 'Image saved!',
     shareIntro: 'I voted in the Yoko Apasra Awards 2026!',
     shareCallToAction: 'Vote:',
     socialHeading: "Yoko's Official Socials",
@@ -270,7 +282,7 @@ export const TRADUCOES: Record<Idioma, UITranslations> = {
     minimizePlayer: 'Minimizar reproductor (la música sigue sonando)',
     showPlayer: 'Mostrar reproductor de YouTube',
     openInYouTube: 'Abrir en YouTube',
-    musicHintTitle: 'Escucha la música al votar',
+    musicHintTitle: 'Escucha al votar',
     musicHintPlay: 'Oír',
     musicHintCloseAria: 'Cerrar aviso de música',
     lightMode: 'Activar modo claro',
@@ -302,6 +314,10 @@ export const TRADUCOES: Record<Idioma, UITranslations> = {
     shareCopyButton: 'Copiar texto',
     shareOnX: 'Publicar en X',
     shareOnWhatsApp: 'WhatsApp',
+    shareCardSubtitle: 'Mis 4 elecciones',
+    downloadCardImage: 'Guardar foto',
+    generatingImage: 'Creando foto...',
+    imageSaved: '¡Foto guardada!',
     shareIntro: '¡Voté en los Yoko Apasra Awards 2026!',
     shareCallToAction: 'Vota:',
     socialHeading: 'Redes oficiales de Yoko',
@@ -344,7 +360,7 @@ export const TRADUCOES: Record<Idioma, UITranslations> = {
     minimizePlayer: 'ย่อเครื่องเล่น (เพลงยังเล่นต่อเนื่อง)',
     showPlayer: 'แสดงเครื่องเล่น YouTube',
     openInYouTube: 'เปิดใน YouTube',
-    musicHintTitle: 'เปิดเพลงฟังระหว่างโหวต',
+    musicHintTitle: 'ฟังระหว่างโหวต',
     musicHintPlay: 'เล่น',
     musicHintCloseAria: 'ปิดคำแนะนำเพลง',
     lightMode: 'สลับเป็นโหมดสว่าง',
@@ -376,6 +392,10 @@ export const TRADUCOES: Record<Idioma, UITranslations> = {
     shareCopyButton: 'คัดลอกข้อความ',
     shareOnX: 'แชร์บน X',
     shareOnWhatsApp: 'WhatsApp',
+    shareCardSubtitle: '4 ตัวเลือกของฉัน',
+    downloadCardImage: 'บันทึกรูป',
+    generatingImage: 'กำลังสร้างรูป...',
+    imageSaved: 'บันทึกรูปแล้ว!',
     shareIntro: 'โหวต Yoko Apasra Awards 2026 แล้ว!',
     shareCallToAction: 'ร่วมโหวต:',
     socialHeading: 'ช่องทางทางการของ Yoko',
