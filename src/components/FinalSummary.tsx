@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import type { CategoriaVotacao, ItemVotacao } from '../data/votacaoData';
 import type { UITranslations } from '../i18n/translations';
@@ -39,19 +39,6 @@ async function copiarParaAreaDeTransferencia(texto: string): Promise<boolean> {
   }
 }
 
-function encurtarNomeCategoria(nome: string): string {
-  const limpo = nome
-    .replace(/^(MELHOR|BEST|MEJOR)\s+/i, '')
-    .replace(/ยอดเยี่ยม$/u, '')
-    .trim();
-
-  if (!limpo) return nome;
-  if (/^[A-ZÀ-Ý\s-]+$/.test(limpo)) {
-    return limpo.charAt(0).toUpperCase() + limpo.slice(1).toLowerCase();
-  }
-  return limpo;
-}
-
 function renderizarTituloComAno(titulo: string) {
   const partes = titulo.split(/(2026)/);
   return partes.map((parte, idx) =>
@@ -89,22 +76,6 @@ export function FinalSummary({
   }, []);
 
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
-
-  const textoSemUrl = useMemo(() => {
-    const linhasEscolhas = categorias
-      .map((cat) => {
-        const escolha = votos[cat.id];
-        return escolha ? `• ${encurtarNomeCategoria(cat.nome)}: ${escolha.titulo}` : null;
-      })
-      .filter((linha): linha is string => Boolean(linha));
-
-    return [t.shareIntro, ...linhasEscolhas].join('\n');
-  }, [categorias, votos, t.shareIntro]);
-
-  const textoCompartilhamento = useMemo(
-    () => `${textoSemUrl}\n${t.shareCallToAction} ${shareUrl}`.trim(),
-    [textoSemUrl, t.shareCallToAction, shareUrl]
-  );
 
   const mostrarFeedbackCopiado = () => {
     setCopiado(true);
@@ -166,7 +137,7 @@ export function FinalSummary({
       if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
         const shareDataWithFile: ShareData = {
           title: 'Yoko Apasra Awards 2026',
-          text: textoCompartilhamento,
+          text: shareUrl,
           files: [file],
         };
 
@@ -186,7 +157,6 @@ export function FinalSummary({
           mostrarFeedbackImagemSalva();
           await navigator.share({
             title: 'Yoko Apasra Awards 2026',
-            text: `${textoSemUrl}\n${t.shareCallToAction}`,
             url: shareUrl,
           });
           return;
@@ -197,12 +167,12 @@ export function FinalSummary({
         }
       }
 
-      // Desktop / navegadores sem Web Share: salva a foto PNG e copia também para facilitar colar no X
+      // Desktop / navegadores sem Web Share: salva a foto PNG e copia também para facilitar colar
       baixarBlobImagem(blob);
       await copiarImagemParaAreaDeTransferencia(blob);
       mostrarFeedbackImagemSalva();
     } catch {
-      const ok = await copiarParaAreaDeTransferencia(textoCompartilhamento);
+      const ok = await copiarParaAreaDeTransferencia(shareUrl);
       if (ok) {
         mostrarFeedbackCopiado();
       }
@@ -225,7 +195,7 @@ export function FinalSummary({
   };
 
   const handleCopiar = async () => {
-    const ok = await copiarParaAreaDeTransferencia(textoCompartilhamento);
+    const ok = await copiarParaAreaDeTransferencia(shareUrl);
     if (ok) {
       mostrarFeedbackCopiado();
     }
