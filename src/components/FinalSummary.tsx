@@ -8,6 +8,8 @@ interface FinalSummaryProps {
   categorias: CategoriaVotacao[];
   votos: Record<string, ItemVotacao>;
   t: UITranslations;
+  erroEnvio?: boolean;
+  onTentarReenviar?: () => void;
 }
 
 async function copiarParaAreaDeTransferencia(texto: string): Promise<boolean> {
@@ -65,7 +67,13 @@ function renderizarTituloComAno(titulo: string) {
   );
 }
 
-export function FinalSummary({ categorias, votos, t }: FinalSummaryProps) {
+export function FinalSummary({
+  categorias,
+  votos,
+  t,
+  erroEnvio = false,
+  onTentarReenviar,
+}: FinalSummaryProps) {
   const [copiado, setCopiado] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
 
@@ -279,6 +287,17 @@ export function FinalSummary({ categorias, votos, t }: FinalSummaryProps) {
               <span>{copiado ? t.shareCopied : t.shareCopyButton}</span>
             </button>
           </div>
+
+          {erroEnvio && onTentarReenviar && (
+            <button
+              type="button"
+              onClick={onTentarReenviar}
+              className="mt-1 inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full border-0 bg-[#fcbb31] px-4 py-1 text-xs font-bold text-[#0f172a] shadow-sm transition-transform hover:scale-[1.02]"
+            >
+              <i className="bi bi-arrow-clockwise text-xs" aria-hidden="true" />
+              <span>Tentar registrar votos novamente</span>
+            </button>
+          )}
         </motion.div>
       </div>
     </motion.section>

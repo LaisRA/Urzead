@@ -133,7 +133,7 @@ export function LookLightboxModal({
                   <div
                     className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border-0 px-5 py-3 text-sm font-semibold ${
                       esteItemFoiVotado
-                        ? 'bg-[rgba(119,169,65,0.16)] text-[#3f6212] dark:bg-[rgba(119,169,65,0.22)] dark:text-[#a8db6e]'
+                        ? 'vote-confirmed-pulse bg-[rgba(119,169,65,0.16)] text-[#3f6212] ring-1 ring-[#77a941]/45 dark:bg-[rgba(119,169,65,0.22)] dark:text-[#a8db6e] dark:ring-[#77a941]/55'
                         : 'bg-slate-100 text-[#475569] dark:bg-[#1a2942] dark:text-[#cbd5e1]'
                     }`}
                   >

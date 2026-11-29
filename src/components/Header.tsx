@@ -12,15 +12,19 @@ import {
 } from '../i18n/translations';
 import { ambientSynth } from '../utils/ambientAudio';
 
+const YOUTUBE_EMBED_ORIGIN = 'https://www.youtube.com';
+const YOUTUBE_ALLOWED_ORIGINS = new Set([
+  'https://www.youtube.com',
+  'https://www.youtube-nocookie.com',
+]);
+
 interface HeaderProps {
   totalCategorias: number;
   categoriasVotadas: number;
   isDark: boolean;
-  highContrast: boolean;
   idioma: Idioma;
   t: UITranslations;
   onToggleTheme: () => void;
-  onToggleHighContrast: () => void;
   onChangeIdioma: (idioma: Idioma) => void;
   onIrParaProximaPendente: () => void;
 }
@@ -29,11 +33,9 @@ export function Header({
   totalCategorias,
   categoriasVotadas,
   isDark,
-  highContrast,
   idioma,
   t,
   onToggleTheme,
-  onToggleHighContrast,
   onChangeIdioma,
   onIrParaProximaPendente,
 }: HeaderProps) {
@@ -73,7 +75,7 @@ export function Header({
         func,
         args: [],
       }),
-      '*'
+      YOUTUBE_EMBED_ORIGIN
     );
   }, []);
 
@@ -91,10 +93,7 @@ export function Header({
     if (!youtubeMounted) return;
 
     const handleYoutubeMessage = (event: MessageEvent) => {
-      if (
-        typeof event.origin !== 'string' ||
-        (!event.origin.includes('youtube.com') && !event.origin.includes('youtube-nocookie.com'))
-      ) {
+      if (!YOUTUBE_ALLOWED_ORIGINS.has(event.origin)) {
         return;
       }
 
@@ -379,22 +378,6 @@ export function Header({
               )}
             </div>
 
-            {/* Seletor de acessibilidade: Modo Alto Contraste */}
-            <button
-              type="button"
-              onClick={onToggleHighContrast}
-              aria-pressed={highContrast}
-              aria-label={highContrast ? t.highContrastOff : t.highContrastOn}
-              title={highContrast ? t.highContrastOff : t.highContrastOn}
-              className={`inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 text-sm transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1b62ae] dark:focus-visible:outline-[#fcbb31] md:h-10 md:w-10 ${
-                highContrast
-                  ? 'hc-toggle-active bg-[#1b62ae] text-white shadow-[0_6px_18px_-6px_rgba(27,98,174,0.55)] dark:bg-[#2575cc] dark:text-white'
-                  : 'bg-[#f6f9fc] text-[#1b62ae] shadow-[0_4px_14px_-6px_rgba(15,23,42,0.14)] hover:bg-[#e8f0fa] dark:bg-[#131e33] dark:text-[#f8fafc] dark:shadow-[0_4px_16px_-6px_rgba(0,0,0,0.5)] dark:hover:bg-[#1a2942]'
-              }`}
-            >
-              <i className="bi bi-circle-half" aria-hidden="true" />
-            </button>
-
             {/* Botão Claro / Escuro */}
             <button
               type="button"
@@ -428,7 +411,7 @@ export function Header({
               onLoad={() => {
                 const win = youtubeIframeRef.current?.contentWindow;
                 if (!win) return;
-                win.postMessage(JSON.stringify({ event: 'listening' }), '*');
+                win.postMessage(JSON.stringify({ event: 'listening' }), YOUTUBE_EMBED_ORIGIN);
                 if (isPlayingYoutubeRef.current) {
                   enviarComandoYoutube('playVideo');
                 }

@@ -22,6 +22,8 @@ import { Header } from './components/Header';
 import { RunwayCarousel } from './components/RunwayCarousel';
 import { LookLightboxModal } from './components/LookLightboxModal';
 import { FinalSummary } from './components/FinalSummary';
+import { AdminResultsModal } from './components/AdminResultsModal';
+import { registrarCedulaFirestore } from './firebase';
 import { scrollSuaveParaElemento } from './utils/smoothScroll';
 import { dispararConfeteConclusao, dispararConfeteVoto } from './utils/confetti';
 
@@ -34,13 +36,6 @@ export default function App() {
   // Tema padrão: Claro
   const [isDark, setIsDark] = useState(false);
 
-  // Modo de acessibilidade Alto Contraste (respeita preferência do sistema caso ativa)
-  const [highContrast, setHighContrast] = useState(() =>
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-contrast: more)').matches
-  );
-
   // Idioma detectado automaticamente conforme a região/navegador do acesso
   const [idioma, setIdioma] = useState<Idioma>(() => detectarIdiomaNavegador());
 
@@ -49,9 +44,12 @@ export default function App() {
   const [bannersAgradecimento, setBannersAgradecimento] = useState<Record<string, string>>({});
   const [toastMensagem, setToastMensagem] = useState<string | null>(null);
   const [modalSelection, setModalSelection] = useState<ModalSelection | null>(null);
+  const [erroEnvioFirestore, setErroEnvioFirestore] = useState(false);
+  const [adminModalAberto, setAdminModalAberto] = useState(false);
 
   const scrollTimerRef = useRef<number | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const cedulaEnviadaRef = useRef(false);
 
   const t = TRADUCOES[idioma];
   const categorias = useMemo(() => obterCategoriasLocalizadas(idioma), [idioma]);
@@ -93,26 +91,57 @@ export default function App() {
   }, [isDark]);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (highContrast) {
-      root.classList.add('high-contrast');
-    } else {
-      root.classList.remove('high-contrast');
-    }
-  }, [highContrast]);
-
-  useEffect(() => {
     const langMeta = IDIOMAS_DISPONIVEIS.find((item) => item.code === idioma);
     document.documentElement.lang = langMeta?.htmlLang ?? 'pt-BR';
     document.title = t.pageTitle;
   }, [idioma, t.pageTitle]);
 
   useEffect(() => {
+    const verificarRotaAdmin = () => {
+      const hash = window.location.hash.toLowerCase();
+      const params = new URLSearchParams(window.location.search);
+      if (hash === '#apuracao' || params.get('apuracao') === '1') {
+        setAdminModalAberto(true);
+      }
+    };
+
+    const handleAtalhoAdmin = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === 'a') {
+        event.preventDefault();
+        setAdminModalAberto((prev) => !prev);
+      }
+    };
+
+    verificarRotaAdmin();
+    window.addEventListener('hashchange', verificarRotaAdmin);
+    window.addEventListener('keydown', handleAtalhoAdmin);
+
     return () => {
+      window.removeEventListener('hashchange', verificarRotaAdmin);
+      window.removeEventListener('keydown', handleAtalhoAdmin);
       if (scrollTimerRef.current !== null) window.clearTimeout(scrollTimerRef.current);
       if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
     };
   }, []);
+
+  const handleFecharAdminModal = () => {
+    setAdminModalAberto(false);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      let mudou = false;
+      if (url.hash.toLowerCase() === '#apuracao') {
+        url.hash = '';
+        mudou = true;
+      }
+      if (url.searchParams.has('apuracao')) {
+        url.searchParams.delete('apuracao');
+        mudou = true;
+      }
+      if (mudou) {
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      }
+    }
+  };
 
   const encontrarProximaCategoriaNaoVotada = (
     categoriaAtualId: string | null,
@@ -137,6 +166,30 @@ export default function App() {
     return null;
   };
 
+  const enviarCedulaParaFirestore = async (mapaVotos: Record<string, string>) => {
+    if (cedulaEnviadaRef.current) return;
+
+    const melhorLook = mapaVotos['melhor-look'];
+    const melhorMaquiagem = mapaVotos['melhor-maquiagem'];
+    const melhorPenteado = mapaVotos['melhor-penteado'];
+    const melhorEvento = mapaVotos['melhor-evento'];
+    if (!melhorLook || !melhorMaquiagem || !melhorPenteado || !melhorEvento) return;
+
+    setErroEnvioFirestore(false);
+    try {
+      await registrarCedulaFirestore({
+        melhorLook,
+        melhorMaquiagem,
+        melhorPenteado,
+        melhorEvento,
+        idioma,
+      });
+      cedulaEnviadaRef.current = true;
+    } catch {
+      setErroEnvioFirestore(true);
+    }
+  };
+
   const handleVotar = (categoria: CategoriaVotacao, item: ItemVotacao) => {
     if (votosIds[categoria.id]) return;
 
@@ -158,6 +211,10 @@ export default function App() {
       evento: item.evento,
       timestamp: new Date().toISOString(),
     });
+
+    if (concluiuTodas) {
+      void enviarCedulaParaFirestore(novosVotosIds);
+    }
 
     setToastMensagem(t.toastVoted(item.titulo));
     if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
@@ -246,23 +303,21 @@ export default function App() {
           <div className="orb-float-c absolute bottom-12 left-[22%] h-[320px] w-[320px] rounded-full bg-[#77a941]/[0.08] blur-[120px] dark:bg-[#77a941]/[0.1] sm:h-[400px] sm:w-[400px]" />
         </div>
 
-        {/* Cabeçalho fixo com progresso, player Bootstrap Icons, idioma, alto contraste e tema */}
+        {/* Cabeçalho fixo com progresso, player Bootstrap Icons, idioma e tema */}
         <Header
           totalCategorias={categorias.length}
           categoriasVotadas={categoriasVotadasCount}
           isDark={isDark}
-          highContrast={highContrast}
           idioma={idioma}
           t={t}
           onToggleTheme={() => setIsDark((prev) => !prev)}
-          onToggleHighContrast={() => setHighContrast((prev) => !prev)}
           onChangeIdioma={setIdioma}
           onIrParaProximaPendente={handleIrParaProximaPendente}
         />
 
         <main className="relative z-10">
           {/* Hero limpo: badge amarelo (#fcbb31 + texto #0f172a), título, subtítulo curto, botão azul e mascote na altura do título */}
-          <section className="pb-5 pt-7 sm:pb-7 sm:pt-8 lg:pb-8 lg:pt-6">
+          <section className="pb-5 pt-2 sm:pb-7 sm:pt-8 lg:pb-8 lg:pt-6">
             <div className="mx-auto max-w-[980px] px-4 sm:px-6">
               <div className="flex flex-row items-center justify-center gap-2 sm:gap-8 lg:gap-12">
                 <div className="min-w-0 max-w-xl text-left">
@@ -371,7 +426,13 @@ export default function App() {
 
           {/* Seção Final (Encerramento — sem botão de votar novamente) */}
           {votacaoConcluida && (
-            <FinalSummary categorias={categorias} votos={votosResolvidos} t={t} />
+            <FinalSummary
+              categorias={categorias}
+              votos={votosResolvidos}
+              t={t}
+              erroEnvio={erroEnvioFirestore}
+              onTentarReenviar={() => void enviarCedulaParaFirestore(votosIds)}
+            />
           )}
         </main>
 
@@ -515,6 +576,12 @@ export default function App() {
           t={t}
           onClose={() => setModalSelection(null)}
           onVotar={handleVotar}
+        />
+
+        {/* Painel administrativo restrito de apuração e exportação CSV (acesso invisível via #apuracao ou Ctrl+Shift+A) */}
+        <AdminResultsModal
+          isOpen={adminModalAberto}
+          onClose={handleFecharAdminModal}
         />
       </div>
     </MotionConfig>

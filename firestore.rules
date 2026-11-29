@@ -1,0 +1,107 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ========================================================================
+    // Global Hardened Primitives
+    // ========================================================================
+    function isValidId(id) {
+      return id is string &&
+        id.size() >= 1 &&
+        id.size() <= 128 &&
+        id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidChoiceId(val) {
+      return val is string &&
+        val.size() >= 2 &&
+        val.size() <= 64 &&
+        val.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() &&
+        request.auth.token.email == 'canalarrobatop@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // ========================================================================
+    // Validation Blueprints (Synced verbatim with firebase-blueprint.json)
+    // ========================================================================
+    function isValidBallot(data) {
+      return data.keys().hasAll([
+          'melhorLook',
+          'melhorMaquiagem',
+          'melhorPenteado',
+          'melhorEvento',
+          'idioma',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'melhorLook',
+          'melhorMaquiagem',
+          'melhorPenteado',
+          'melhorEvento',
+          'idioma',
+          'createdAt'
+        ]) &&
+        isValidChoiceId(data.melhorLook) &&
+        isValidChoiceId(data.melhorMaquiagem) &&
+        isValidChoiceId(data.melhorPenteado) &&
+        isValidChoiceId(data.melhorEvento) &&
+        data.idioma is string &&
+        data.idioma.size() == 2 &&
+        data.idioma in ['pt', 'en', 'es', 'th'] &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time;
+    }
+
+    // ========================================================================
+    // Collection: /ballots/{ballotId}
+    // Public anonymous fan vote submission (create-only, immutable).
+    // Reading, listing, and clearing test ballots restricted strictly to Admin.
+    // ========================================================================
+    match /ballots/{ballotId} {
+      allow create: if isValidId(ballotId) && isValidBallot(incoming());
+      allow get: if isValidId(ballotId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow update: if false;
+      allow delete: if isValidId(ballotId) && isAdmin();
+    }
+
+    // ========================================================================
+    // Collection: /admins/{adminUid}
+    // Managed strictly out-of-band via Firebase Console; zero client writes.
+    // ========================================================================
+    match /admins/{adminUid} {
+      allow get: if isVerifiedUser() &&
+        isValidId(adminUid) &&
+        (request.auth.uid == adminUid || isBootstrappedAdmin());
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+  }
+}

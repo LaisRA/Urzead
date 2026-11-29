@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "Ballot": {
+      "title": "Ballot",
+      "description": "Registro anônimo e imutável de uma cédula completa com os 4 votos do Yoko Apasra Awards 2026.",
+      "type": "object",
+      "properties": {
+        "melhorLook": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Identificador do indicado escolhido na categoria 01 (Melhor Look)."
+        },
+        "melhorMaquiagem": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Identificador do indicado escolhido na categoria 02 (Melhor Maquiagem)."
+        },
+        "melhorPenteado": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Identificador do indicado escolhido na categoria 03 (Melhor Penteado)."
+        },
+        "melhorEvento": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Identificador do indicado escolhido na categoria 04 (Melhor Evento)."
+        },
+        "idioma": {
+          "type": "string",
+          "enum": ["pt", "en", "es", "th"],
+          "minLength": 2,
+          "maxLength": 2,
+          "description": "Código do idioma ativo no momento do registro da cédula."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Carimbo de data/hora do servidor (request.time) no momento do envio."
+        }
+      },
+      "required": [
+        "melhorLook",
+        "melhorMaquiagem",
+        "melhorPenteado",
+        "melhorEvento",
+        "idioma",
+        "createdAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Registro opcional de administradores autorizados a consultar e exportar a apuração.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "minLength": 5,
+          "maxLength": 5,
+          "description": "Papel administrativo concedido manualmente pelo console do Firebase."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data de criação do registro administrativo."
+        }
+      },
+      "required": ["role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/ballots/{ballotId}": {
+      "schema": {
+        "$ref": "#/entities/Ballot"
+      },
+      "description": "Coleção principal de cédulas de votação enviadas anonimamente pelos fãs (escrita pública validada, leitura restrita ao administrador)."
+    },
+    "/admins/{adminUid}": {
+      "schema": {
+        "$ref": "#/entities/AdminRecord"
+      },
+      "description": "Lista opcional de UIDs com permissão administrativa além do e-mail principal configurado."
+    }
+  }
+}

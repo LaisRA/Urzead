@@ -1,4 +1,10 @@
 import type { Idioma } from '../i18n/translations';
+import FOTO_NAVY_GOWN from '../assets/images/look_tapete_vermelho_navy_1795911922898.jpg';
+import FOTO_IVORY_GALA from '../assets/images/look_gala_ivory_silk_1795911925807.jpg';
+import FOTO_STREET_COAT from '../assets/images/look_street_style_tailored_1795911926621.jpg';
+import FOTO_OBSIDIAN_SUIT from '../assets/images/look_marca_obsidian_suit_1795911927835.jpg';
+import FOTO_BORDEAUX_VELVET from '../assets/images/look_editorial_burgundy_velvet_1795911928609.jpg';
+import FOTO_SLATE_PLEATED from '../assets/images/look_editorial_slate_pleated_1795911929729.jpg';
 
 /**
  * ============================================================================
@@ -164,13 +170,6 @@ export interface DadosVoto {
   evento: string;
   timestamp: string;
 }
-
-const FOTO_NAVY_GOWN = '/src/assets/images/look_tapete_vermelho_navy_1795911922898.jpg';
-const FOTO_IVORY_GALA = '/src/assets/images/look_gala_ivory_silk_1795911925807.jpg';
-const FOTO_STREET_COAT = '/src/assets/images/look_street_style_tailored_1795911926621.jpg';
-const FOTO_OBSIDIAN_SUIT = '/src/assets/images/look_marca_obsidian_suit_1795911927835.jpg';
-const FOTO_BORDEAUX_VELVET = '/src/assets/images/look_editorial_burgundy_velvet_1795911928609.jpg';
-const FOTO_SLATE_PLEATED = '/src/assets/images/look_editorial_slate_pleated_1795911929729.jpg';
 
 /**
  * ============================================================================

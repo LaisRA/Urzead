@@ -179,7 +179,10 @@ export function RunwayCarousel({
 
           <div className="shrink-0 text-xs font-semibold">
             {categoriaJaVotada ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border-0 bg-[rgba(119,169,65,0.16)] px-3 py-1 text-[#3f6212] dark:bg-[rgba(119,169,65,0.22)] dark:text-[#a8db6e]">
+              <span
+                key={`badge-votado-${itemVotado?.id}`}
+                className="vote-confirmed-pulse inline-flex items-center gap-1.5 rounded-full border-0 bg-[rgba(119,169,65,0.16)] px-3 py-1 text-[#3f6212] ring-1 ring-[#77a941]/40 dark:bg-[rgba(119,169,65,0.22)] dark:text-[#a8db6e] dark:ring-[#77a941]/50"
+              >
                 <i className="bi bi-check-circle-fill" aria-hidden="true" />
                 <span className="hidden sm:inline">
                   {t.voteRegistered} · {itemVotado?.titulo}
@@ -429,11 +432,12 @@ export function RunwayCarousel({
                   <motion.div variants={cascadeLine} className="pt-0.5">
                     {categoriaJaVotada ? (
                       <button
+                        key={`btn-votado-${categoria.id}-${itemVotado?.id}`}
                         type="button"
                         disabled
                         className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl border-0 px-4 py-2 text-xs font-semibold sm:min-h-[48px] sm:py-2.5 sm:text-sm ${
                           esteItemFoiVotado
-                            ? 'bg-[rgba(119,169,65,0.16)] text-[#3f6212] dark:bg-[rgba(119,169,65,0.22)] dark:text-[#a8db6e]'
+                            ? 'vote-confirmed-pulse bg-[rgba(119,169,65,0.16)] text-[#3f6212] ring-1 ring-[#77a941]/45 dark:bg-[rgba(119,169,65,0.22)] dark:text-[#a8db6e] dark:ring-[#77a941]/55'
                             : 'bg-slate-100 text-[#475569] dark:bg-[#1a2942] dark:text-[#cbd5e1]'
                         }`}
                       >

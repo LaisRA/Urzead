@@ -279,6 +279,36 @@
   animation: eqWaveA 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite 0.38s;
 }
 
+/* ============================================================================
+   PULSAÇÃO VERDE SUTIL DE CONFIRMAÇÃO AO VOTAR NA CATEGORIA
+   ============================================================================ */
+@keyframes voteGreenPulse {
+  0% {
+    transform: scale(0.97);
+    box-shadow: 0 0 0 0 rgba(119, 169, 65, 0.58);
+  }
+  30% {
+    transform: scale(1.028);
+    box-shadow: 0 0 0 11px rgba(119, 169, 65, 0);
+  }
+  55% {
+    transform: scale(0.995);
+    box-shadow: 0 0 0 0 rgba(119, 169, 65, 0.42);
+  }
+  82% {
+    transform: scale(1.014);
+    box-shadow: 0 0 0 9px rgba(119, 169, 65, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(119, 169, 65, 0);
+  }
+}
+
+.vote-confirmed-pulse {
+  animation: voteGreenPulse 1.15s cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .orb-float-a,
   .orb-float-b,
@@ -290,7 +320,8 @@
   .eq-bar-1,
   .eq-bar-2,
   .eq-bar-3,
-  .eq-bar-4 {
+  .eq-bar-4,
+  .vote-confirmed-pulse {
     animation: none !important;
   }
 
@@ -300,255 +331,5 @@
   .eq-bar-4 {
     transform: scaleY(0.7);
   }
-}
-
-/* ============================================================================
-   ACESSIBILIDADE — MODO ALTO CONTRASTE (CLARO E ESCURO)
-   ============================================================================ */
-html.high-contrast .orb-float-a,
-html.high-contrast .orb-float-b,
-html.high-contrast .orb-float-c,
-html.high-contrast .category-watermark {
-  display: none !important;
-}
-
-html.high-contrast .btn-shimmer::after {
-  display: none !important;
-}
-
-html.high-contrast .runway-swiper .swiper-slide:not(.swiper-slide-active) {
-  filter: none !important;
-  opacity: 0.9 !important;
-}
-
-html.high-contrast .runway-swiper .swiper-slide-active .runway-card-levitate {
-  animation: none !important;
-}
-
-/* ---------- ALTO CONTRASTE — TEMA CLARO (PRETO PURO SOBRE BRANCO PURO) ---------- */
-html.high-contrast:not(.dark) body,
-html.high-contrast:not(.dark) #topo {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-}
-
-html.high-contrast:not(.dark) header {
-  background-color: #ffffff !important;
-  box-shadow: 0 2px 0 0 #000000 !important;
-  backdrop-filter: none !important;
-}
-
-html.high-contrast:not(.dark) #encerramento {
-  background-color: #f2f4f8 !important;
-}
-
-html.high-contrast:not(.dark) :is(h1, h2, h3, p, span, strong, li, a, button) {
-  text-shadow: none !important;
-}
-
-html.high-contrast:not(.dark) .text-slate-400,
-html.high-contrast:not(.dark) .text-slate-500,
-html.high-contrast:not(.dark) .text-slate-600,
-html.high-contrast:not(.dark) .text-slate-700,
-html.high-contrast:not(.dark) .text-slate-800,
-html.high-contrast:not(.dark) .text-slate-900,
-html.high-contrast:not(.dark) [class*="text-[#475569]"],
-html.high-contrast:not(.dark) [class*="text-[#0f172a]"] {
-  color: #000000 !important;
-}
-
-html.high-contrast:not(.dark) [class*="text-[#1b62ae]"] {
-  color: #001858 !important;
-}
-
-html.high-contrast:not(.dark) [class*="text-[#3f6212]"] {
-  color: #14532d !important;
-}
-
-/* Superfícies e cards com contorno nítido para fácil distinção visual */
-html.high-contrast:not(.dark) [class*="bg-white"],
-html.high-contrast:not(.dark) [class*="bg-[#f6f9fc]"],
-html.high-contrast:not(.dark) [class*="bg-[#e8f0fa]"] {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-  box-shadow: inset 0 0 0 2px #000000 !important;
-}
-
-/* Badges amarelos mantêm máximo contraste com texto preto */
-html.high-contrast:not(.dark) [class*="bg-[#fcbb31]"] {
-  background-color: #ffe600 !important;
-  color: #000000 !important;
-  box-shadow: inset 0 0 0 2px #000000 !important;
-}
-
-/* Botões principais e elementos de destaque com fundo escuro sólido */
-html.high-contrast:not(.dark) [class*="bg-[#1b62ae]"]:not([class*="bg-[#1b62ae]/"]),
-html.high-contrast:not(.dark) .hc-toggle-active {
-  background-color: #000000 !important;
-  color: #ffffff !important;
-  box-shadow: inset 0 0 0 2px #000000 !important;
-}
-
-html.high-contrast:not(.dark) [class*="bg-[#1b62ae]"]:not([class*="bg-[#1b62ae]/"]):hover,
-html.high-contrast:not(.dark) .hc-toggle-active:hover {
-  background-color: #001858 !important;
-  color: #ffffff !important;
-}
-
-html.high-contrast:not(.dark) [class*="bg-[#1b62ae]"]:not([class*="bg-[#1b62ae]/"]) *,
-html.high-contrast:not(.dark) .hc-toggle-active * {
-  color: #ffffff !important;
-}
-
-/* Botões desabilitados (voto já registrado) ainda 100% legíveis */
-html.high-contrast:not(.dark) button:disabled {
-  background-color: #e5e7eb !important;
-  color: #000000 !important;
-  box-shadow: inset 0 0 0 2px #000000 !important;
-  opacity: 1 !important;
-}
-
-/* Mantém legibilidade no banner azul escuro do rodapé */
-html.high-contrast:not(.dark) footer [class*="bg-[#074EA6]"],
-html.high-contrast:not(.dark) footer [class*="from-[#064BA2]"] {
-  background: #001858 !important;
-  color: #ffffff !important;
-  box-shadow: inset 0 0 0 2px #000000 !important;
-}
-
-html.high-contrast:not(.dark) footer [class*="bg-[#074EA6]"] a,
-html.high-contrast:not(.dark) footer [class*="from-[#064BA2]"] a {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-  box-shadow: inset 0 0 0 2px #000000 !important;
-}
-
-html.high-contrast:not(.dark) footer [class*="bg-[#074EA6]"] a *,
-html.high-contrast:not(.dark) footer [class*="from-[#064BA2]"] a * {
-  color: #000000 !important;
-}
-
-html.high-contrast:not(.dark) footer [class*="bg-[#074EA6]"] p,
-html.high-contrast:not(.dark) footer [class*="from-[#064BA2]"] p {
-  color: #ffffff !important;
-}
-
-html.high-contrast:not(.dark) :focus-visible {
-  outline: 3px solid #b45309 !important;
-  outline-offset: 2px !important;
-}
-
-/* ---------- ALTO CONTRASTE — TEMA ESCURO (BRANCO & AMARELO SOBRE PRETO PURO) ---------- */
-html.high-contrast.dark body,
-html.high-contrast.dark #topo {
-  background-color: #000000 !important;
-  color: #ffffff !important;
-}
-
-html.high-contrast.dark header {
-  background-color: #000000 !important;
-  box-shadow: 0 2px 0 0 #ffffff !important;
-  backdrop-filter: none !important;
-}
-
-html.high-contrast.dark #encerramento {
-  background-color: #000000 !important;
-  box-shadow: inset 0 2px 0 0 #ffffff, inset 0 -2px 0 0 #ffffff !important;
-}
-
-html.high-contrast.dark .dark\:text-slate-200,
-html.high-contrast.dark .dark\:text-slate-300,
-html.high-contrast.dark .dark\:text-slate-400,
-html.high-contrast.dark .dark\:text-slate-500,
-html.high-contrast.dark .dark\:text-white,
-html.high-contrast.dark [class*="dark:text-[#cbd5e1]"],
-html.high-contrast.dark [class*="dark:text-[#f8fafc]"],
-html.high-contrast.dark .text-slate-500,
-html.high-contrast.dark .text-slate-600 {
-  color: #ffffff !important;
-}
-
-html.high-contrast.dark [class*="dark:text-[#60a5fa]"],
-html.high-contrast.dark [class*="dark:text-[#fcbb31]"],
-html.high-contrast.dark [class*="dark:text-[#a8db6e]"] {
-  color: #ffe600 !important;
-}
-
-/* Cards e painéis no modo escuro alto contraste */
-html.high-contrast.dark [class*="dark:bg-[#131e33]"],
-html.high-contrast.dark [class*="dark:bg-[#0b1220]"],
-html.high-contrast.dark [class*="dark:bg-[#1a2942]"] {
-  background-color: #000000 !important;
-  color: #ffffff !important;
-  box-shadow: inset 0 0 0 2px #ffffff !important;
-}
-
-/* Botões principais no modo escuro alto contraste: Amarelo vivo (#FFE600) + texto preto */
-html.high-contrast.dark [class*="dark:bg-[#2575cc]"]:not([class*="dark:bg-[#2575cc]/"]),
-html.high-contrast.dark [class*="bg-[#fcbb31]"],
-html.high-contrast.dark .hc-toggle-active {
-  background-color: #ffe600 !important;
-  color: #000000 !important;
-  box-shadow: inset 0 0 0 2px #ffe600 !important;
-}
-
-html.high-contrast.dark [class*="dark:bg-[#2575cc]"]:not([class*="dark:bg-[#2575cc]/"]):hover,
-html.high-contrast.dark .hc-toggle-active:hover {
-  background-color: #fff275 !important;
-  color: #000000 !important;
-}
-
-html.high-contrast.dark [class*="dark:bg-[#2575cc]"]:not([class*="dark:bg-[#2575cc]/"]) *,
-html.high-contrast.dark [class*="bg-[#fcbb31]"] *,
-html.high-contrast.dark .hc-toggle-active * {
-  color: #000000 !important;
-}
-
-/* Botões desabilitados (voto registrado) no escuro alto contraste */
-html.high-contrast.dark button:disabled {
-  background-color: #111111 !important;
-  color: #ffe600 !important;
-  box-shadow: inset 0 0 0 2px #ffe600 !important;
-  opacity: 1 !important;
-}
-
-html.high-contrast.dark button:disabled * {
-  color: #ffe600 !important;
-}
-
-/* Banner social do rodapé no escuro alto contraste */
-html.high-contrast.dark footer [class*="bg-[#074EA6]"],
-html.high-contrast.dark footer [class*="from-[#064BA2]"] {
-  background: #000000 !important;
-  box-shadow: inset 0 0 0 2px #ffffff !important;
-}
-
-html.high-contrast.dark footer [class*="bg-[#074EA6]"] a,
-html.high-contrast.dark footer [class*="from-[#064BA2]"] a {
-  background-color: #000000 !important;
-  color: #ffe600 !important;
-  box-shadow: inset 0 0 0 2px #ffe600 !important;
-}
-
-html.high-contrast.dark footer [class*="bg-[#074EA6]"] a:hover,
-html.high-contrast.dark footer [class*="from-[#064BA2]"] a:hover {
-  background-color: #ffe600 !important;
-  color: #000000 !important;
-}
-
-/* Botão fixo de fechar no modal sempre em máximo contraste */
-html.high-contrast [role="dialog"] > button[style*="position: fixed"] {
-  background-color: #ffe600 !important;
-  color: #000000 !important;
-  box-shadow: 0 0 0 3px #000000, 0 12px 28px rgba(0, 0, 0, 0.7) !important;
-}
-
-html.high-contrast [role="dialog"] > button[style*="position: fixed"] * {
-  color: #000000 !important;
-}
-
-html.high-contrast.dark :focus-visible {
-  outline: 3px solid #ffe600 !important;
-  outline-offset: 2px !important;
 }
 

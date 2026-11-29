@@ -53,8 +53,6 @@ export interface UITranslations {
   openInYouTube: string;
   lightMode: string;
   darkMode: string;
-  highContrastOn: string;
-  highContrastOff: string;
   changeLanguage: string;
   nomineeLabel: string;
   votedShort: string;
@@ -123,8 +121,6 @@ export const TRADUCOES: Record<Idioma, UITranslations> = {
     openInYouTube: 'Abrir no YouTube',
     lightMode: 'Ativar modo claro',
     darkMode: 'Ativar modo escuro',
-    highContrastOn: 'Ativar modo de alto contraste',
-    highContrastOff: 'Desativar modo de alto contraste',
     changeLanguage: 'Selecionar idioma',
     nomineeLabel: 'Indicado',
     votedShort: 'Voto registrado',
@@ -196,8 +192,6 @@ export const TRADUCOES: Record<Idioma, UITranslations> = {
     openInYouTube: 'Open on YouTube',
     lightMode: 'Switch to light mode',
     darkMode: 'Switch to dark mode',
-    highContrastOn: 'Enable high contrast mode',
-    highContrastOff: 'Disable high contrast mode',
     changeLanguage: 'Select language',
     nomineeLabel: 'Nominee',
     votedShort: 'Vote recorded',
@@ -269,8 +263,6 @@ export const TRADUCOES: Record<Idioma, UITranslations> = {
     openInYouTube: 'Abrir en YouTube',
     lightMode: 'Activar modo claro',
     darkMode: 'Activar modo oscuro',
-    highContrastOn: 'Activar modo de alto contraste',
-    highContrastOff: 'Desactivar modo de alto contraste',
     changeLanguage: 'Seleccionar idioma',
     nomineeLabel: 'Nominado',
     votedShort: 'Voto registrado',
@@ -342,8 +334,6 @@ export const TRADUCOES: Record<Idioma, UITranslations> = {
     openInYouTube: 'เปิดใน YouTube',
     lightMode: 'สลับเป็นโหมดสว่าง',
     darkMode: 'สลับเป็นโหมดมืด',
-    highContrastOn: 'เปิดโหมดคอนทราสต์สูง',
-    highContrastOff: 'ปิดโหมดคอนทราสต์สูง',
     changeLanguage: 'เลือกภาษา',
     nomineeLabel: 'ผู้เข้าชิง',
     votedShort: 'บันทึกโหวตแล้ว',
