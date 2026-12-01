@@ -106,7 +106,7 @@ function truncateText(ctx: CanvasRenderingContext2D, text: string, maxWidth: num
 }
 
 /**
- * Gera uma imagem PNG pronta (1080×1350) com as 4 fotos escolhidas pelo fã
+ * Gera uma imagem PNG pronta (1080×1350) com as 5 fotos escolhidas pelo fã
  * para compartilhamento direto no X, WhatsApp e Instagram Stories.
  */
 export async function gerarImagemEscolhasBlob(
@@ -126,8 +126,8 @@ export async function gerarImagemEscolhasBlob(
     throw new Error('Canvas 2D indisponível neste navegador.');
   }
 
-  // Carrega mascote + fotos das 4 escolhas em paralelo
-  const itensEscolhidos = categorias.slice(0, 4).map((categoria) => ({
+  // Carrega mascote + fotos das 5 escolhas em paralelo
+  const itensEscolhidos = categorias.slice(0, 5).map((categoria) => ({
     categoria,
     item: votos[categoria.id],
   }));
@@ -200,7 +200,7 @@ export async function gerarImagemEscolhasBlob(
   ctx.fillStyle = '#1b62ae';
   ctx.fillText('2026', padX + awardsWidth, 204);
 
-  // Subtítulo curto ("Minhas 4 escolhas")
+  // Subtítulo curto ("Minhas 5 escolhas")
   ctx.font = '600 24px "Plus Jakarta Sans", sans-serif';
   ctx.fillStyle = '#475569';
   ctx.fillText(t.shareCardSubtitle, padX, 246);

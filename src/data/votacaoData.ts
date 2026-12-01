@@ -452,35 +452,6 @@ export const CATEGORIAS: CategoriaVotacaoRaw[] = [
         imagemAlt: 'Yoko Apasra — Pele Iluminada Natural',
       },
       {
-        id: 'make-05',
-        titulo: {
-          pt: 'Glass Skin & Gloss Rosé',
-          en: 'Glass Skin & Rosy Gloss',
-          es: 'Glass Skin y Gloss Rosé',
-          th: 'ผิวกลาสสกินและลิปกลอสชมพู',
-        },
-        evento: {
-          pt: 'Front Row · ELLE Fashion Week',
-          en: 'Front Row · ELLE Fashion Week',
-          es: 'Front Row · ELLE Fashion Week',
-          th: 'Front Row · ELLE Fashion Week',
-        },
-        data: {
-          pt: '2026',
-          en: '2026',
-          es: '2026',
-          th: '2026',
-        },
-        detalhes: {
-          pt: 'Pele efeito vidro, cílios de boneca e gloss radiante que brilham sob os flashes.',
-          en: 'Luminous glass skin, doll lashes, and radiant gloss glowing under the flashes.',
-          es: 'Piel efecto cristal, pestañas de muñeca y brillo radiante bajo los flashes.',
-          th: 'ผิวฉ่ำกลาสสกิน ขนตาหวานฉ่ำ และลิปกลอสแวววาว สวยสะกดแสงแฟลช',
-        },
-        imagem: '/assets/aistudio/Front_row_ready._ELLE_FASHION_WEEK_fc12126e.jpg',
-        imagemAlt: 'Yoko Apasra — Glass Skin & Gloss Rosé',
-      },
-      {
         id: 'make-06',
         titulo: {
           pt: 'Delineado Fashion de Cinema',
@@ -538,6 +509,35 @@ export const CATEGORIAS: CategoriaVotacaoRaw[] = [
         },
         imagem: '/assets/aistudio/A_gentle_heart__an_unyielding_spirit_51d1591a.jpg',
         imagemAlt: 'Yoko Apasra — Beleza Etérea Mística',
+      },
+      {
+        id: 'make-08',
+        titulo: {
+          pt: 'Glamour Boneca & Gloss Pêssego',
+          en: 'Doll-Eye Glam & Peach Gloss',
+          es: 'Glamour Muñeca y Gloss Melocotón',
+          th: 'ลุคตุ๊กตาหวานฉ่ำและลิปกลอสพีช',
+        },
+        evento: {
+          pt: 'ELLE Fashion Week',
+          en: 'ELLE Fashion Week',
+          es: 'ELLE Fashion Week',
+          th: 'ELLE Fashion Week',
+        },
+        data: {
+          pt: '2026',
+          en: '2026',
+          es: '2026',
+          th: '2026',
+        },
+        detalhes: {
+          pt: 'Olhar iluminado com cílios de boneca, blush pêssego e gloss impecável.',
+          en: 'Luminous doll eyes, soft peach blush, and radiant gloss perfection.',
+          es: 'Mirada luminosa con pestañas de muñeca, rubor melocotón y gloss impecable.',
+          th: 'ดวงตาเปล่งประกายขนตาหวานฉ่ำ แก้มพีชละมุน และลิปกลอสสวยไร้ที่ติ',
+        },
+        imagem: '/assets/aistudio/Elle_Fashion_Week_61878434.jpg',
+        imagemAlt: 'Yoko Apasra — Glamour Boneca & Gloss Pêssego (ELLE Fashion Week)',
       },
     ],
   },
