@@ -195,35 +195,6 @@ export const CATEGORIAS: CategoriaVotacaoRaw[] = [
     },
     itens: [
       {
-        id: 'look-01',
-        titulo: {
-          pt: 'Vestido Brocado Floral',
-          en: 'Floral Brocade Ballgown',
-          es: 'Vestido Brocado Floral',
-          th: 'ชุดราตรีผ้าทอลายดอกไม้',
-        },
-        evento: {
-          pt: 'A Timeless Pause · França',
-          en: 'A Timeless Pause · France',
-          es: 'A Timeless Pause · Francia',
-          th: 'A Timeless Pause · ฝรั่งเศส',
-        },
-        data: {
-          pt: '2026',
-          en: '2026',
-          es: '2026',
-          th: '2026',
-        },
-        detalhes: {
-          pt: 'Vestido floral de alta-costura digno de realeza, puro deslumbre clássico.',
-          en: 'Couture floral ballgown worthy of royalty, pure classic splendor.',
-          es: 'Vestido floral de alta costura digno de la realeza, puro deslumbramiento clásico.',
-          th: 'ชุดราตรีผ้าทอลายดอกไม้สุดอลังการ สง่างามเหนือกาลเวลาดุจเจ้าหญิง',
-        },
-        imagem: '/assets/aistudio/A_timeless_pause._110d693f.jpg',
-        imagemAlt: 'Yoko Apasra — Vestido Brocado Floral',
-      },
-      {
         id: 'look-02',
         titulo: {
           pt: 'Vestido Seda Marfim',
@@ -253,36 +224,6 @@ export const CATEGORIAS: CategoriaVotacaoRaw[] = [
         imagemAlt: 'Yoko Apasra — Vestido Seda Marfim',
       },
       {
-        id: 'look-03',
-        titulo: {
-          pt: 'Vestido Preto Escultural',
-          en: 'Sculpted Black Gala Gown',
-          es: 'Vestido Negro Escultural',
-          th: 'ชุดราตรีสีดำทรงเดรปสุดหรู',
-        },
-        evento: {
-          pt: 'An Unforgettable Night · DMD Line Up',
-          en: 'An Unforgettable Night · DMD Line Up',
-          es: 'An Unforgettable Night · DMD Line Up',
-          th: 'An Unforgettable Night · DMD Line Up',
-        },
-        data: {
-          pt: '2026',
-          en: '2026',
-          es: '2026',
-          th: '2026',
-        },
-        detalhes: {
-          pt: 'Drapeado preto arrebatador com detalhes dourados, sofisticação e poder puro.',
-          en: 'Showstopping draped black gown with gold accents, pure power and sophistication.',
-          es: 'Drapeado negro arrebatador con detalles dorados, pura sofisticación y presencia.',
-          th: 'ชุดราตรีสีดำจับเดรปสุดเฉียบพร้อมดีเทลสีทอง หรูหราและทรงพลังเกินต้าน',
-        },
-        imagem:
-          '/assets/aistudio/An_unforgettable_night_with_unforgettable_people.___a88c4143.jpg',
-        imagemAlt: 'Yoko Apasra — Vestido Preto Escultural',
-      },
-      {
         id: 'look-04',
         titulo: {
           pt: 'Seda Espresso BAZAAR',
@@ -310,64 +251,6 @@ export const CATEGORIAS: CategoriaVotacaoRaw[] = [
         },
         imagem: '/assets/aistudio/bazaar_wacay_46495f1f.jpg',
         imagemAlt: "Yoko Apasra — Harper's BAZAAR Women of the Year",
-      },
-      {
-        id: 'look-05',
-        titulo: {
-          pt: 'Preto Clássico com Luvas',
-          en: 'Black Gown & Opera Gloves',
-          es: 'Negro Clásico con Guantes',
-          th: 'เดรสสีดำคลาสสิกคู่ถุงมือยาว',
-        },
-        evento: {
-          pt: 'Black Velvet · Golden Moments',
-          en: 'Black Velvet · Golden Moments',
-          es: 'Black Velvet · Golden Moments',
-          th: 'Black Velvet · Golden Moments',
-        },
-        data: {
-          pt: '2026',
-          en: '2026',
-          es: '2026',
-          th: '2026',
-        },
-        detalhes: {
-          pt: 'Vestido preto deslumbrante com luvas longas, puro glamour de cinema.',
-          en: 'Stunning black gown with opera gloves, pure old-Hollywood glamour.',
-          es: 'Vestido negro deslumbrante con guantes largos, puro glamour de cine.',
-          th: 'ชุดเดรสสีดำสุดเก๋คู่ถุงมือยาว สวยคลาสสิกแกลมดุจไอคอนฮอลลีวูด',
-        },
-        imagem: '/assets/aistudio/Black_velvet__golden_moments._03cbf949.jpg',
-        imagemAlt: 'Yoko Apasra — Preto Clássico com Luvas',
-      },
-      {
-        id: 'look-06',
-        titulo: {
-          pt: 'Vestido Bronze Dourado',
-          en: 'Golden Bronze Halter Dress',
-          es: 'Vestido Bronce Dorado',
-          th: 'เดรสคล้องคอสีบรอนซ์ประกายทอง',
-        },
-        evento: {
-          pt: 'Calendário Especial de Dezembro',
-          en: 'December Special Calendar',
-          es: 'Calendario Especial de Diciembre',
-          th: 'ปฏิทินพิเศษเดือนธันวาคม',
-        },
-        data: {
-          pt: 'Dezembro · 2026',
-          en: 'December · 2026',
-          es: 'Diciembre · 2026',
-          th: 'ธันวาคม · 2026',
-        },
-        detalhes: {
-          pt: 'Tons quentes com brilhos dourados que destacam todo o encanto da Yoko.',
-          en: 'Warm bronze tones with golden shimmer illuminating Yoko’s magnetic charm.',
-          es: 'Tonos cálidos con destellos dorados que resaltan todo el encanto de Yoko.',
-          th: 'เดรสโทนสีบรอนซ์อบอุ่นทอประกายทอง ขับออร่าความสวยละมุนชวนหลงใหล',
-        },
-        imagem: '/assets/aistudio/Calend_rio_Especial_de_Dezembro_73c64aad.jpg',
-        imagemAlt: 'Yoko Apasra — Vestido Bronze Dourado',
       },
       {
         id: 'look-07',
@@ -569,64 +452,6 @@ export const CATEGORIAS: CategoriaVotacaoRaw[] = [
         imagemAlt: 'Yoko Apasra — Pele Iluminada Natural',
       },
       {
-        id: 'make-03',
-        titulo: {
-          pt: 'Glamour Clássico de Cannes',
-          en: 'Classic Cannes Glamour',
-          es: 'Glamour Clásico de Cannes',
-          th: 'แกลมคลาสสิกสไตล์คานส์',
-        },
-        evento: {
-          pt: 'Cannes You Handle This',
-          en: 'Cannes You Handle This',
-          es: 'Cannes You Handle This',
-          th: 'Cannes You Handle This',
-        },
-        data: {
-          pt: '2026',
-          en: '2026',
-          es: '2026',
-          th: '2026',
-        },
-        detalhes: {
-          pt: 'Delineado clássico e cílios impecáveis dignos da elegância de Cannes.',
-          en: 'Timeless liner and fluttery lashes radiating pure Cannes elegance.',
-          es: 'Delineado clásico y pestañas impecables dignas de la elegancia de Cannes.',
-          th: 'อายไลเนอร์คมสวยและขนตาเรียงเส้น สง่างามแกลมระดับพรมแดงคานส์',
-        },
-        imagem: '/assets/aistudio/Cannes_you_handle_this_7efa1f3a.jpg',
-        imagemAlt: 'Yoko Apasra — Glamour Clássico de Cannes',
-      },
-      {
-        id: 'make-04',
-        titulo: {
-          pt: 'Olhar Marcante Editorial',
-          en: 'Bold Editorial Smokey Eye',
-          es: 'Mirada Editorial Impactante',
-          th: 'สโมกกี้อายส์คมเข้มสไตล์เอดิทอเรียล',
-        },
-        evento: {
-          pt: 'Defined · Ensaio Editorial',
-          en: 'Defined · Editorial Shoot',
-          es: 'Defined · Sesión Editorial',
-          th: 'Defined · แฟชั่นเอดิทอเรียล',
-        },
-        data: {
-          pt: '2026',
-          en: '2026',
-          es: '2026',
-          th: '2026',
-        },
-        detalhes: {
-          pt: 'Olhar poderoso e delineado marcante que transbordam atitude e magnetismo.',
-          en: 'Fierce sculpted smokey eyes overflowing with editorial power and magnetism.',
-          es: 'Mirada poderosa y delineado marcado que desbordan actitud y magnetismo.',
-          th: 'เมคอัพตาคมเข้มทรงพลัง สวยเท่สะกดทุกสายตาสไตล์เอดิทอเรียล',
-        },
-        imagem: '/assets/aistudio/Defined._7da495e7.jpg',
-        imagemAlt: 'Yoko Apasra — Olhar Marcante Editorial (Defined)',
-      },
-      {
         id: 'make-05',
         titulo: {
           pt: 'Glass Skin & Gloss Rosé',
@@ -739,35 +564,6 @@ export const CATEGORIAS: CategoriaVotacaoRaw[] = [
     },
     itens: [
       {
-        id: 'hair-01',
-        titulo: {
-          pt: 'Coque Alto Romântico',
-          en: 'Romantic High Bun',
-          es: 'Moño Alto Romántico',
-          th: 'มวยผมสูงสไตล์โรแมนติก',
-        },
-        evento: {
-          pt: 'Ensaio Especial — 25 Anos',
-          en: 'Special Photoshoot — 25th Birthday',
-          es: 'Sesión Especial — 25 Años',
-          th: 'แฟชั่นเซตพิเศษ — 25 ปี',
-        },
-        data: {
-          pt: '2026',
-          en: '2026',
-          es: '2026',
-          th: '2026',
-        },
-        detalhes: {
-          pt: 'Coque alto romântico com mechas soltas, pura elegância e delicadeza.',
-          en: 'Romantic high bun with soft face-framing strands, pure grace and elegance.',
-          es: 'Moño alto romántico con mechones sueltos, pura elegancia y delicadeza.',
-          th: 'มวยผมสูงสไตล์โรแมนติกพร้อมปอยผมพริ้วๆ สง่างามและละมุนมาก',
-        },
-        imagem: '/assets/aistudio/25_ANOS_31cfe045.jpg',
-        imagemAlt: 'Yoko Apasra — Coque Alto Romântico (25 Anos)',
-      },
-      {
         id: 'hair-02',
         titulo: {
           pt: 'Ondas Longas com Franja',
@@ -795,35 +591,6 @@ export const CATEGORIAS: CategoriaVotacaoRaw[] = [
         },
         imagem: '/assets/aistudio/A_casual_day_and_a_happy_heart._744171a8.jpg',
         imagemAlt: 'Yoko Apasra — Ondas Longas com Franja',
-      },
-      {
-        id: 'hair-03',
-        titulo: {
-          pt: 'Coque Clássico de Gala',
-          en: 'Classic Gala Updo',
-          es: 'Moño Clásico de Gala',
-          th: 'เกล้ามวยสูงเรียบหรูสไตล์กาล่า',
-        },
-        evento: {
-          pt: 'A True Pleasure',
-          en: 'A True Pleasure',
-          es: 'A True Pleasure',
-          th: 'A True Pleasure',
-        },
-        data: {
-          pt: '2026',
-          en: '2026',
-          es: '2026',
-          th: '2026',
-        },
-        detalhes: {
-          pt: 'Coque clássico impecável que ilumina o rosto com sofisticação atemporal.',
-          en: 'Flawless classic updo highlighting her beauty with timeless poise.',
-          es: 'Moño clásico impecable que ilumina el rostro con sofisticación atemporal.',
-          th: 'เกล้ามวยสูงเรียบหรูไร้ที่ติ ขับใบหน้าให้เปล่งประกายสง่างามเหนือกาลเวลา',
-        },
-        imagem: '/assets/aistudio/A_true_pleasure_at_e022018a.jpg',
-        imagemAlt: 'Yoko Apasra — Coque Clássico de Gala',
       },
       {
         id: 'hair-04',
@@ -884,93 +651,6 @@ export const CATEGORIAS: CategoriaVotacaoRaw[] = [
         imagemAlt: 'Yoko Apasra — Trança Lateral Romântica',
       },
       {
-        id: 'hair-06',
-        titulo: {
-          pt: 'Semipreso com Ondas de Passarela',
-          en: 'Half-Up Runway Waves',
-          es: 'Semirrecogido con Ondas de Pasarela',
-          th: 'เกล้าครึ่งศีรษะลอนคลื่นฟรอนต์โรว์',
-        },
-        evento: {
-          pt: 'Front Row · ELLE Fashion Week',
-          en: 'Front Row · ELLE Fashion Week',
-          es: 'Front Row · ELLE Fashion Week',
-          th: 'Front Row · ELLE Fashion Week',
-        },
-        data: {
-          pt: '2026',
-          en: '2026',
-          es: '2026',
-          th: '2026',
-        },
-        detalhes: {
-          pt: 'Semipreso com ondas volumosas e radiantes, pura energia de primeira fila.',
-          en: 'Radiant half-up glossy waves glowing with effortless front-row glamour.',
-          es: 'Semirrecogido con ondas voluminosas y radiantes, pura energía de primera fila.',
-          th: 'ทรงผมเกล้าครึ่งศีรษะคู่ลอนคลื่นเงางาม เปล่งประกายออร่าฟรอนต์โรว์สุดเจิดจรัส',
-        },
-        imagem: '/assets/aistudio/Front_row_ready._ELLE_FASHION_WEEK_fc12126e.jpg',
-        imagemAlt: 'Yoko Apasra — Semipreso com Ondas de Passarela',
-      },
-      {
-        id: 'hair-07',
-        titulo: {
-          pt: 'Preso Retrô com Chapéu Chic',
-          en: 'Retro Chic Updo with Hat',
-          es: 'Recogido Retro con Sombrero Chic',
-          th: 'ทรงผมรวบคลาสสิกคู่หมวกเก๋',
-        },
-        evento: {
-          pt: 'LOVE GALAXY · Stories of Love Universe',
-          en: 'LOVE GALAXY · Stories of Love Universe',
-          es: 'LOVE GALAXY · Stories of Love Universe',
-          th: 'LOVE GALAXY · Stories of Love Universe',
-        },
-        data: {
-          pt: '2026',
-          en: '2026',
-          es: '2026',
-          th: '2026',
-        },
-        detalhes: {
-          pt: 'Preso sofisticado sob o chapéu com charme digno de cinema.',
-          en: 'Sophisticated updo beneath the hat radiating timeless cinematic charm.',
-          es: 'Recogido sofisticado bajo el sombrero con un encanto digno de cine.',
-          th: 'ทรงผมรวบเก๋คู่หมวกสีดำและปอยหน้าม้าอ่อนช้อย สวยคลาสสิกมีเสน่ห์ราวกับภาพยนตร์',
-        },
-        imagem: '/assets/aistudio/LOVE_GALAXY__Stories_of_Love_Universe_c16960e3.jpg',
-        imagemAlt: 'Yoko Apasra — Preso Retrô com Chapéu Chic',
-      },
-      {
-        id: 'hair-08',
-        titulo: {
-          pt: 'Coque Cacheado Luminoso',
-          en: 'Luminous Curly Updo',
-          es: 'Moño Rizado Luminoso',
-          th: 'เกล้ามวยลอนพองสุดสดใส',
-        },
-        evento: {
-          pt: "PUCCI “L'ALBA”",
-          en: "PUCCI “L'ALBA”",
-          es: "PUCCI “L'ALBA”",
-          th: "PUCCI “L'ALBA”",
-        },
-        data: {
-          pt: '2026',
-          en: '2026',
-          es: '2026',
-          th: '2026',
-        },
-        detalhes: {
-          pt: 'Coque cacheado leve e vibrante que irradia frescor e glamour.',
-          en: 'Bouncy curly updo bursting with lightness, motion, and radiant glamour.',
-          es: 'Moño rizado ligero y vibrante que irradia frescura y glamour.',
-          th: 'เกล้ามวยลอนพองสวยมีชีวิตชีวา เปล่งประกายความสดใสและแกลมอย่างลงตัว',
-        },
-        imagem: '/assets/aistudio/PUCCI__L_ALBA____where_light_meets_motion._b98a4495.jpg',
-        imagemAlt: "Yoko Apasra — Coque Cacheado Luminoso (PUCCI L'ALBA)",
-      },
-      {
         id: 'hair-09',
         titulo: {
           pt: 'Preso Lateral com Borboleta',
@@ -1028,6 +708,35 @@ export const CATEGORIAS: CategoriaVotacaoRaw[] = [
         imagem:
           '/assets/aistudio/Stepping_into_the_bold_and_vibrant_world_of_PUCCI__PALIO__75c6bb37.jpg',
         imagemAlt: 'Yoko Apasra — Tranças Duplas Fashion (PUCCI PALIO)',
+      },
+      {
+        id: 'hair-11',
+        titulo: {
+          pt: 'Rabo de Cavalo Ondulado Retrô',
+          en: 'Retro Wavy High Ponytail',
+          es: 'Coleta Alta Ondulada Retro',
+          th: 'ผมหางม้าสูงลอนคลื่นสไตล์เรโทร',
+        },
+        evento: {
+          pt: 'LOVE GALAXY · Stories of Love Universe',
+          en: 'LOVE GALAXY · Stories of Love Universe',
+          es: 'LOVE GALAXY · Stories of Love Universe',
+          th: 'LOVE GALAXY · Stories of Love Universe',
+        },
+        data: {
+          pt: '2026',
+          en: '2026',
+          es: '2026',
+          th: '2026',
+        },
+        detalhes: {
+          pt: 'Rabo de cavalo alto com ondas volumosas e charme clássico de diva.',
+          en: 'Voluminous wavy high ponytail radiating pure vintage diva charm.',
+          es: 'Coleta alta con ondas voluminosas y encanto clásico de diva.',
+          th: 'หางม้าสูงลอนคลื่นพริ้วสวยมีวอลลุ่ม เปล่งเสน่ห์คลาสสิกสง่างามดุจดีว่า',
+        },
+        imagem: '/assets/aistudio/LOVE_GALAXY___Stories_of_Love_Universe_-_8f76ec29.jpg',
+        imagemAlt: 'Yoko Apasra — Rabo de Cavalo Ondulado Retrô (LOVE GALAXY)',
       },
     ],
   },
