@@ -31,6 +31,7 @@ const REQUIRED_BALLOT_KEYS = [
   'melhorMaquiagem',
   'melhorPenteado',
   'melhorEvento',
+  'melhorFotoCasual',
   'idioma',
   'createdAt',
 ];
@@ -68,6 +69,7 @@ function isValidBallotPayload(payload: Record<string, unknown> | undefined): boo
     isValidChoiceId(payload.melhorMaquiagem) &&
     isValidChoiceId(payload.melhorPenteado) &&
     isValidChoiceId(payload.melhorEvento) &&
+    isValidChoiceId(payload.melhorFotoCasual) &&
     typeof payload.idioma === 'string' &&
     payload.idioma.length === 2 &&
     VALID_LANGUAGES.has(payload.idioma) &&
@@ -115,6 +117,7 @@ const VALID_BALLOT = {
   melhorMaquiagem: 'make-02',
   melhorPenteado: 'hair-01',
   melhorEvento: 'evento-03',
+  melhorFotoCasual: 'casual-01',
   idioma: 'pt',
   createdAt: SERVER_TIME,
 };

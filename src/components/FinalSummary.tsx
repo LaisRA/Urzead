@@ -234,14 +234,23 @@ export function FinalSummary({
           </p>
         </div>
 
-        {/* Resumo visual 2x2 compacto no celular para caber sem rolagem + 4 colunas no desktop */}
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-10 sm:gap-5 lg:grid-cols-4">
+        {/* Resumo visual 2+3 compacto no celular + 5 colunas no desktop */}
+        <div className="mt-3 grid grid-cols-6 gap-2 sm:mt-10 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
           {categorias.map((categoria, index) => {
             const escolha = votos[categoria.id];
             if (!escolha) return null;
 
-            const priorizarRostoCabelo =
-              categoria.id === 'melhor-maquiagem' || categoria.id === 'melhor-penteado';
+            const spanMobile =
+              categorias.length === 5
+                ? index < 2
+                  ? 'col-span-3 sm:col-span-1'
+                  : 'col-span-2 sm:col-span-1'
+                : 'col-span-3 sm:col-span-1';
+
+            const aspectMobile =
+              categorias.length === 5 && index >= 2
+                ? 'aspect-[3/4] sm:aspect-[3/4]'
+                : 'aspect-[4/3] sm:aspect-[3/4]';
 
             return (
               <motion.div
@@ -250,40 +259,40 @@ export function FinalSummary({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
                   duration: 0.5,
-                  delay: index * 0.09,
+                  delay: index * 0.08,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="chosen-card-frame rounded-[17px] shadow-[0_12px_28px_-14px_rgba(27,98,174,0.2)] dark:shadow-[0_16px_34px_-14px_rgba(0,0,0,0.7)] sm:rounded-[26px] sm:shadow-[0_18px_42px_-16px_rgba(27,98,174,0.2)]"
+                className={`${spanMobile} chosen-card-frame rounded-[16px] shadow-[0_12px_28px_-14px_rgba(27,98,174,0.2)] dark:shadow-[0_16px_34px_-14px_rgba(0,0,0,0.7)] sm:rounded-[24px] sm:shadow-[0_18px_42px_-16px_rgba(27,98,174,0.2)]`}
               >
-                <article className="flex h-full flex-col overflow-hidden rounded-[14px] border-0 bg-white dark:bg-[#131e33] sm:rounded-[23px]">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 dark:bg-[#0b1220] sm:aspect-[3/4]">
+                <article className="flex h-full flex-col overflow-hidden rounded-[13px] border-0 bg-white dark:bg-[#131e33] sm:rounded-[21px]">
+                  <div
+                    className={`relative ${aspectMobile} w-full overflow-hidden bg-slate-100 dark:bg-[#0b1220]`}
+                  >
                     <ImageWithFallback
                       src={escolha.imagem}
                       srcSet={escolha.imagemSrcSet}
-                      sizes="(max-width: 1023px) 46vw, 260px"
+                      sizes="(max-width: 1023px) 46vw, 220px"
                       alt={escolha.imagemAlt}
                       title={escolha.titulo}
                       loading="lazy"
-                      className={`h-full w-full object-cover object-top ${
-                        priorizarRostoCabelo ? 'origin-top scale-[1.18]' : ''
-                      }`}
+                      className="h-full w-full object-cover object-top"
                     />
 
                     {/* Selo amarelo (#fcbb31) sempre com texto escuro (#0f172a) */}
-                    <span className="absolute left-1.5 top-1.5 inline-flex items-center gap-1 rounded-full border-0 bg-[#fcbb31] px-2 py-0.5 text-[9px] font-bold text-[#0f172a] shadow-md sm:left-3 sm:top-3 sm:gap-1.5 sm:px-3 sm:py-1 sm:text-[11px]">
-                      <i className="bi bi-trophy-fill text-[8px] sm:text-[10px]" aria-hidden="true" />
+                    <span className="absolute left-1.5 top-1.5 inline-flex items-center gap-1 rounded-full border-0 bg-[#fcbb31] px-1.5 py-0.5 text-[8.5px] font-bold text-[#0f172a] shadow-md sm:left-2.5 sm:top-2.5 sm:gap-1 sm:px-2.5 sm:py-1 sm:text-[10.5px]">
+                      <i className="bi bi-trophy-fill text-[7.5px] sm:text-[9.5px]" aria-hidden="true" />
                       <span>{t.winnerBadge}</span>
                     </span>
                   </div>
 
-                  <div className="flex flex-1 flex-col px-2 py-1.5 sm:p-5">
-                    <p className="truncate text-[9px] font-semibold tracking-wider text-[#475569] dark:text-[#cbd5e1] sm:whitespace-normal sm:text-[11px]">
+                  <div className="flex flex-1 flex-col px-2 py-1.5 sm:p-4">
+                    <p className="truncate text-[8.5px] font-semibold tracking-wider text-[#475569] dark:text-[#cbd5e1] sm:whitespace-normal sm:text-[10.5px]">
                       {categoria.numero} · {categoria.nome}
                     </p>
-                    <h3 className="mt-0.5 line-clamp-1 font-serif text-[12px] font-semibold leading-tight text-[#0f172a] dark:text-[#f8fafc] sm:mt-1.5 sm:line-clamp-none sm:text-lg sm:leading-snug">
+                    <h3 className="mt-0.5 line-clamp-1 font-serif text-[11px] font-semibold leading-tight text-[#0f172a] dark:text-[#f8fafc] sm:mt-1.5 sm:line-clamp-none sm:text-base sm:leading-snug">
                       {escolha.titulo}
                     </h3>
-                    <p className="mt-0.5 truncate text-[10px] font-semibold text-[#1b62ae] dark:text-[#fcbb31] sm:mt-1 sm:whitespace-normal sm:text-xs">
+                    <p className="mt-0.5 truncate text-[9.5px] font-semibold text-[#1b62ae] dark:text-[#fcbb31] sm:mt-1 sm:whitespace-normal sm:text-xs">
                       {escolha.evento}
                     </p>
                   </div>

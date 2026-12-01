@@ -219,19 +219,22 @@ export async function gerarImagemEscolhasBlob(
     ctx.restore();
   }
 
-  // 3. Grade 2×2 com os 4 cards escolhidos
+  // 3. Grade balanceada (2+3 para 5 categorias, ou 2×2 para até 4 categorias)
   const gridTop = 276;
-  const colGap = 28;
   const rowGap = 28;
-  const cardW = (CARD_WIDTH - padX * 2 - colGap) / 2; // 478px
   const cardH = 472;
   const frameThickness = 4;
+  const cincoCategorias = itensEscolhidos.length === 5;
 
   itensEscolhidos.forEach(({ categoria, item }, idx) => {
     if (!item) return;
 
-    const col = idx % 2;
-    const row = Math.floor(idx / 2);
+    const isBottomThree = cincoCategorias && idx >= 2;
+    const colsInRow = isBottomThree ? 3 : 2;
+    const colGap = isBottomThree ? 24 : 28;
+    const col = isBottomThree ? idx - 2 : idx % 2;
+    const row = isBottomThree ? 1 : Math.floor(idx / 2);
+    const cardW = (CARD_WIDTH - padX * 2 - colGap * (colsInRow - 1)) / colsInRow;
     const x = padX + col * (cardW + colGap);
     const y = gridTop + row * (cardH + rowGap);
 
@@ -240,7 +243,7 @@ export async function gerarImagemEscolhasBlob(
     ctx.shadowColor = 'rgba(27, 98, 174, 0.18)';
     ctx.shadowBlur = 32;
     ctx.shadowOffsetY = 14;
-    drawRoundedRectPath(ctx, x, y, cardW, cardH, 28);
+    drawRoundedRectPath(ctx, x, y, cardW, cardH, 26);
     ctx.fillStyle = '#ffffff';
     ctx.fill();
     ctx.restore();
@@ -250,7 +253,7 @@ export async function gerarImagemEscolhasBlob(
     borderGrad.addColorStop(0, '#77a941');
     borderGrad.addColorStop(0.55, '#1b62ae');
     borderGrad.addColorStop(1, '#fcbb31');
-    drawRoundedRectPath(ctx, x, y, cardW, cardH, 28);
+    drawRoundedRectPath(ctx, x, y, cardW, cardH, 26);
     ctx.fillStyle = borderGrad;
     ctx.fill();
 
@@ -259,29 +262,19 @@ export async function gerarImagemEscolhasBlob(
     const innerY = y + frameThickness;
     const innerW = cardW - frameThickness * 2;
     const innerH = cardH - frameThickness * 2;
-    drawRoundedRectPath(ctx, innerX, innerY, innerW, innerH, 24);
+    drawRoundedRectPath(ctx, innerX, innerY, innerW, innerH, 22);
     ctx.fillStyle = '#ffffff';
     ctx.fill();
 
     // Área da foto (proporção generosa com foco no topo/rosto)
-    const photoH = 338;
+    const photoH = 340;
     const img = fotosImgs[idx];
     ctx.save();
-    drawTopRoundedRectPath(ctx, innerX, innerY, innerW, photoH, 24);
+    drawTopRoundedRectPath(ctx, innerX, innerY, innerW, photoH, 22);
     ctx.clip();
 
     if (img) {
-      const priorizarRostoCabelo =
-        categoria.id === 'melhor-maquiagem' || categoria.id === 'melhor-penteado';
-      drawCoverTopCenter(
-        ctx,
-        img,
-        innerX,
-        innerY,
-        innerW,
-        photoH,
-        priorizarRostoCabelo ? 1.16 : 1
-      );
+      drawCoverTopCenter(ctx, img, innerX, innerY, innerW, photoH, 1);
     } else {
       ctx.fillStyle = '#e2e8f0';
       ctx.fillRect(innerX, innerY, innerW, photoH);
@@ -289,36 +282,46 @@ export async function gerarImagemEscolhasBlob(
     ctx.restore();
 
     // Selo amarelo (#fcbb31 + texto #0f172a) no canto superior esquerdo da foto
-    ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+    ctx.font = isBottomThree
+      ? '700 15px "Plus Jakarta Sans", sans-serif'
+      : '700 18px "Plus Jakarta Sans", sans-serif';
     const pillText = `★ ${t.winnerBadge}`;
-    const pillW = ctx.measureText(pillText).width + 28;
-    const pillH = 34;
-    drawRoundedRectPath(ctx, innerX + 16, innerY + 16, pillW, pillH, 17);
+    const pillPadX = isBottomThree ? 12 : 14;
+    const pillW = ctx.measureText(pillText).width + pillPadX * 2;
+    const pillH = isBottomThree ? 30 : 34;
+    drawRoundedRectPath(ctx, innerX + 14, innerY + 14, pillW, pillH, pillH / 2);
     ctx.fillStyle = '#fcbb31';
     ctx.fill();
     ctx.fillStyle = '#0f172a';
     ctx.textBaseline = 'middle';
-    ctx.fillText(pillText, innerX + 30, innerY + 16 + pillH / 2 + 1);
+    ctx.fillText(pillText, innerX + 14 + pillPadX, innerY + 14 + pillH / 2 + 1);
 
     // Bloco de textos do card
-    const textX = innerX + 20;
-    const textMaxW = innerW - 40;
+    const textPadX = isBottomThree ? 16 : 20;
+    const textX = innerX + textPadX;
+    const textMaxW = innerW - textPadX * 2;
     ctx.textBaseline = 'alphabetic';
 
-    ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
+    ctx.font = isBottomThree
+      ? '700 13.5px "Plus Jakarta Sans", sans-serif'
+      : '700 16px "Plus Jakarta Sans", sans-serif';
     ctx.fillStyle = '#475569';
     const catLabel = truncateText(ctx, `${categoria.numero} · ${categoria.nome}`, textMaxW);
-    ctx.fillText(catLabel, textX, innerY + photoH + 34);
+    ctx.fillText(catLabel, textX, innerY + photoH + 32);
 
-    ctx.font = '600 25px "Playfair Display", Georgia, serif';
+    ctx.font = isBottomThree
+      ? '600 21px "Playfair Display", Georgia, serif'
+      : '600 25px "Playfair Display", Georgia, serif';
     ctx.fillStyle = '#0f172a';
     const titleLabel = truncateText(ctx, item.titulo, textMaxW);
-    ctx.fillText(titleLabel, textX, innerY + photoH + 72);
+    ctx.fillText(titleLabel, textX, innerY + photoH + 68);
 
-    ctx.font = '600 17px "Plus Jakarta Sans", sans-serif';
+    ctx.font = isBottomThree
+      ? '600 14.5px "Plus Jakarta Sans", sans-serif'
+      : '600 17px "Plus Jakarta Sans", sans-serif';
     ctx.fillStyle = '#1b62ae';
     const eventLabel = truncateText(ctx, item.evento, textMaxW);
-    ctx.fillText(eventLabel, textX, innerY + photoH + 104);
+    ctx.fillText(eventLabel, textX, innerY + photoH + 98);
   });
 
   // 4. Rodapé elegante do card compartilhável

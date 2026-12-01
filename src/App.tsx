@@ -192,7 +192,10 @@ export default function App() {
     const melhorMaquiagem = mapaVotos['melhor-maquiagem'];
     const melhorPenteado = mapaVotos['melhor-penteado'];
     const melhorEvento = mapaVotos['melhor-evento'];
-    if (!melhorLook || !melhorMaquiagem || !melhorPenteado || !melhorEvento) return;
+    const melhorFotoCasual = mapaVotos['melhor-foto-casual'];
+    if (!melhorLook || !melhorMaquiagem || !melhorPenteado || !melhorEvento || !melhorFotoCasual) {
+      return;
+    }
 
     setErroEnvioFirestore(false);
     try {
@@ -201,6 +204,7 @@ export default function App() {
         melhorMaquiagem,
         melhorPenteado,
         melhorEvento,
+        melhorFotoCasual,
         idioma,
       });
       cedulaEnviadaRef.current = true;
@@ -428,7 +432,7 @@ export default function App() {
             </div>
           </section>
 
-          {/* 4 Categorias empilhadas com espaçamento vertical consistente (48px a 64px) */}
+          {/* 5 Categorias empilhadas com espaçamento vertical consistente (48px a 64px) */}
           <div className="space-y-2 sm:space-y-4">
             {categorias.map((categoria) => (
               <RunwayCarousel

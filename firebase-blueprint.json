@@ -2,7 +2,7 @@
   "entities": {
     "Ballot": {
       "title": "Ballot",
-      "description": "Registro anônimo e imutável de uma cédula completa com os 4 votos do Yoko Apasra Awards 2026.",
+      "description": "Registro anônimo e imutável de uma cédula completa com os 5 votos do Yoko Apasra Awards 2026.",
       "type": "object",
       "properties": {
         "melhorLook": {
@@ -33,6 +33,13 @@
           "pattern": "^[a-zA-Z0-9_-]+$",
           "description": "Identificador do indicado escolhido na categoria 04 (Melhor Evento)."
         },
+        "melhorFotoCasual": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Identificador do indicado escolhido na categoria 05 (Melhor Foto Casual)."
+        },
         "idioma": {
           "type": "string",
           "enum": ["pt", "en", "es", "th"],
@@ -51,6 +58,7 @@
         "melhorMaquiagem",
         "melhorPenteado",
         "melhorEvento",
+        "melhorFotoCasual",
         "idioma",
         "createdAt"
       ]

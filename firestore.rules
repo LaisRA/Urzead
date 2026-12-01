@@ -57,6 +57,7 @@ service cloud.firestore {
           'melhorMaquiagem',
           'melhorPenteado',
           'melhorEvento',
+          'melhorFotoCasual',
           'idioma',
           'createdAt'
         ]) &&
@@ -65,6 +66,7 @@ service cloud.firestore {
           'melhorMaquiagem',
           'melhorPenteado',
           'melhorEvento',
+          'melhorFotoCasual',
           'idioma',
           'createdAt'
         ]) &&
@@ -72,6 +74,7 @@ service cloud.firestore {
         isValidChoiceId(data.melhorMaquiagem) &&
         isValidChoiceId(data.melhorPenteado) &&
         isValidChoiceId(data.melhorEvento) &&
+        isValidChoiceId(data.melhorFotoCasual) &&
         data.idioma is string &&
         data.idioma.size() == 2 &&
         data.idioma in ['pt', 'en', 'es', 'th'] &&

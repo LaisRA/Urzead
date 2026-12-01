@@ -19,11 +19,18 @@ interface AdminResultsModalProps {
   onClose: () => void;
 }
 
-const CATEGORIA_CAMPO_MAP: Record<string, keyof Pick<BallotRecord, 'melhorLook' | 'melhorMaquiagem' | 'melhorPenteado' | 'melhorEvento'>> = {
+const CATEGORIA_CAMPO_MAP: Record<
+  string,
+  keyof Pick<
+    BallotRecord,
+    'melhorLook' | 'melhorMaquiagem' | 'melhorPenteado' | 'melhorEvento' | 'melhorFotoCasual'
+  >
+> = {
   'melhor-look': 'melhorLook',
   'melhor-maquiagem': 'melhorMaquiagem',
   'melhor-penteado': 'melhorPenteado',
   'melhor-evento': 'melhorEvento',
+  'melhor-foto-casual': 'melhorFotoCasual',
 };
 
 function escaparCsv(valor: string): string {
@@ -169,6 +176,8 @@ export function AdminResultsModal({ isOpen, onClose }: AdminResultsModalProps) {
       'MelhorPenteado_Titulo',
       'MelhorEvento_ID',
       'MelhorEvento_Titulo',
+      'MelhorFotoCasual_ID',
+      'MelhorFotoCasual_Titulo',
     ];
 
     const linhas = cedulas.map((c) => [
@@ -183,6 +192,8 @@ export function AdminResultsModal({ isOpen, onClose }: AdminResultsModalProps) {
       tituloPorItemId.get(c.melhorPenteado) ?? c.melhorPenteado,
       c.melhorEvento,
       tituloPorItemId.get(c.melhorEvento) ?? c.melhorEvento,
+      c.melhorFotoCasual,
+      tituloPorItemId.get(c.melhorFotoCasual) ?? c.melhorFotoCasual,
     ]);
 
     const conteudoCsv =

@@ -70,12 +70,10 @@ export function RunwayCarousel({
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
 
   const total = categoria.itens.length;
-  const slidesLoop = [...categoria.itens, ...categoria.itens];
+  const slidesLoop = total < 6 ? [...categoria.itens, ...categoria.itens] : categoria.itens;
   const activeItem = categoria.itens[activeIndex] ?? categoria.itens[0];
   const categoriaJaVotada = Boolean(itemVotado);
   const esteItemFoiVotado = itemVotado?.id === activeItem.id;
-  const priorizarRostoCabelo =
-    categoria.id === 'melhor-maquiagem' || categoria.id === 'melhor-penteado';
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -301,9 +299,7 @@ export function RunwayCarousel({
                               alt={item.imagemAlt}
                               title={item.titulo}
                               loading="lazy"
-                              className={`h-full w-full object-cover object-top ${
-                                priorizarRostoCabelo ? 'origin-top scale-[1.22]' : ''
-                              }`}
+                              className="h-full w-full object-cover object-top"
                             />
 
                             {isActive && (

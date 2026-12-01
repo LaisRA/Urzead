@@ -106,6 +106,7 @@ export interface BallotInput {
   melhorMaquiagem: string;
   melhorPenteado: string;
   melhorEvento: string;
+  melhorFotoCasual: string;
   idioma: Idioma;
 }
 
@@ -141,7 +142,7 @@ export async function sairAdmin(): Promise<void> {
 }
 
 /**
- * Grava uma única cédula completa (4 categorias) no Firestore de forma atômica e imutável.
+ * Grava uma única cédula completa (5 categorias) no Firestore de forma atômica e imutável.
  * Respeita integralmente o schema de firebase-blueprint.json e firestore.rules.
  */
 export async function registrarCedulaFirestore(input: BallotInput): Promise<string> {
@@ -153,6 +154,7 @@ export async function registrarCedulaFirestore(input: BallotInput): Promise<stri
     melhorMaquiagem: sanitizeChoiceId(input.melhorMaquiagem, 'melhorMaquiagem'),
     melhorPenteado: sanitizeChoiceId(input.melhorPenteado, 'melhorPenteado'),
     melhorEvento: sanitizeChoiceId(input.melhorEvento, 'melhorEvento'),
+    melhorFotoCasual: sanitizeChoiceId(input.melhorFotoCasual, 'melhorFotoCasual'),
     idioma: idiomaSeguro,
     createdAt: serverTimestamp(),
   };
@@ -189,6 +191,7 @@ export async function listarCedulasAdmin(): Promise<BallotRecord[]> {
         melhorMaquiagem: typeof data.melhorMaquiagem === 'string' ? data.melhorMaquiagem : '',
         melhorPenteado: typeof data.melhorPenteado === 'string' ? data.melhorPenteado : '',
         melhorEvento: typeof data.melhorEvento === 'string' ? data.melhorEvento : '',
+        melhorFotoCasual: typeof data.melhorFotoCasual === 'string' ? data.melhorFotoCasual : '',
         idioma,
         createdAtIso: ts ? ts.toISOString() : '',
       };
