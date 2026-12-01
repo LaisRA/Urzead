@@ -242,7 +242,10 @@ export function RunwayCarousel({
                 setActiveIndex(swiper.realIndex % total);
                 resetTilt();
               }}
-              onClick={(swiper) => {
+              onClick={(swiper, event) => {
+                const target = event?.target as HTMLElement | null;
+                if (target?.closest('button')) return;
+
                 if (
                   swiper.clickedIndex !== undefined &&
                   swiper.clickedIndex === swiper.activeIndex
@@ -321,13 +324,16 @@ export function RunwayCarousel({
                             {isActive && (
                               <button
                                 type="button"
+                                onPointerDown={(e) => e.stopPropagation()}
+                                onTouchStart={(e) => e.stopPropagation()}
                                 onClick={(e) => {
+                                  e.preventDefault();
                                   e.stopPropagation();
                                   onAmpliarItem(categoria, item);
                                 }}
                                 aria-label={t.expandAria(item.titulo)}
                                 title={t.expandPhoto}
-                                className="absolute bottom-2.5 right-2.5 inline-flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-[#0f172a]/80 px-[14px] py-[8px] text-xs font-semibold text-white shadow-lg backdrop-blur-sm transition-all duration-200 hover:scale-105 hover:bg-[#0f172a]/95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fcbb31]"
+                                className="swiper-no-swiping absolute bottom-2.5 right-2.5 inline-flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-[#0f172a]/80 px-[14px] py-[8px] text-xs font-semibold text-white shadow-lg backdrop-blur-sm transition-all duration-200 hover:scale-105 hover:bg-[#0f172a]/95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fcbb31]"
                               >
                                 <i className="bi bi-arrows-fullscreen text-[11px]" aria-hidden="true" />
                                 <span>{t.expandPhoto}</span>

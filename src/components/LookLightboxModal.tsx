@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import type { CategoriaVotacao, ItemVotacao } from '../data/votacaoData';
 import type { UITranslations } from '../i18n/translations';
@@ -23,6 +23,14 @@ export function LookLightboxModal({
   onClose,
   onVotar,
 }: LookLightboxModalProps) {
+  const openedAtRef = useRef<number>(0);
+  const prevOpenRef = useRef<boolean>(false);
+
+  if (isOpen && !prevOpenRef.current) {
+    openedAtRef.current = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  }
+  prevOpenRef.current = isOpen;
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -42,10 +50,10 @@ export function LookLightboxModal({
     };
   }, [isOpen, onClose]);
 
+  const isGhostClick = () => performance.now() - openedAtRef.current < 420;
+
   const categoriaJaVotada = Boolean(itemVotadoNaCategoria);
   const esteItemFoiVotado = item && itemVotadoNaCategoria?.id === item.id;
-  const priorizarRostoCabelo =
-    categoria?.id === 'melhor-maquiagem' || categoria?.id === 'melhor-penteado';
 
   return (
     <AnimatePresence>
@@ -55,7 +63,10 @@ export function LookLightboxModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
-          onClick={onClose}
+          onClick={() => {
+            if (isGhostClick()) return;
+            onClose();
+          }}
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-item-titulo"
@@ -98,9 +109,7 @@ export function LookLightboxModal({
                 alt={item.imagemAlt}
                 title={item.titulo}
                 loading="lazy"
-                className={`max-h-[58vh] w-full object-cover object-top md:h-full md:max-h-[86vh] ${
-                  priorizarRostoCabelo ? 'origin-top scale-[1.12]' : ''
-                }`}
+                className="max-h-[58vh] w-full object-cover object-top md:h-full md:max-h-[86vh]"
               />
             </div>
 
@@ -149,7 +158,9 @@ export function LookLightboxModal({
                     type="button"
                     whileHover={{ scale: 1.015 }}
                     whileTap={{ scale: 0.98 }}
-                    onClick={() => {
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (isGhostClick()) return;
                       onVotar(categoria, item);
                       onClose();
                     }}
