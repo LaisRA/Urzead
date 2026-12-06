@@ -6,8 +6,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import {
-  enviarVotoParaPlanilha,
+  enviarCedulaParaPlanilha,
   obterCategoriasLocalizadas,
+  obterTituloCanonicoPt,
   REDES_SOCIAIS_YOKO,
   type CategoriaVotacao,
   type ItemVotacao,
@@ -22,7 +23,6 @@ import { Header } from './components/Header';
 import { RunwayCarousel } from './components/RunwayCarousel';
 import { LookLightboxModal } from './components/LookLightboxModal';
 import { FinalSummary } from './components/FinalSummary';
-import { AdminResultsModal } from './components/AdminResultsModal';
 import { registrarCedulaFirestore } from './firebase';
 import { scrollSuaveParaElemento } from './utils/smoothScroll';
 import { dispararConfeteConclusao, dispararConfeteVoto } from './utils/confetti';
@@ -50,11 +50,11 @@ export default function App() {
   const [toastMensagem, setToastMensagem] = useState<string | null>(null);
   const [modalSelection, setModalSelection] = useState<ModalSelection | null>(null);
   const [erroEnvioFirestore, setErroEnvioFirestore] = useState(false);
-  const [adminModalAberto, setAdminModalAberto] = useState(false);
 
   const scrollTimerRef = useRef<number | null>(null);
   const toastTimerRef = useRef<number | null>(null);
   const cedulaEnviadaRef = useRef(false);
+  const planilhaEnviadaRef = useRef(false);
 
   const t = TRADUCOES[idioma];
   const categorias = useMemo(() => obterCategoriasLocalizadas(idioma), [idioma]);
@@ -116,51 +116,11 @@ export default function App() {
   }, [idioma, t.pageTitle]);
 
   useEffect(() => {
-    const verificarRotaAdmin = () => {
-      const hash = window.location.hash.toLowerCase();
-      const params = new URLSearchParams(window.location.search);
-      if (hash === '#apuracao' || params.get('apuracao') === '1') {
-        setAdminModalAberto(true);
-      }
-    };
-
-    const handleAtalhoAdmin = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === 'a') {
-        event.preventDefault();
-        setAdminModalAberto((prev) => !prev);
-      }
-    };
-
-    verificarRotaAdmin();
-    window.addEventListener('hashchange', verificarRotaAdmin);
-    window.addEventListener('keydown', handleAtalhoAdmin);
-
     return () => {
-      window.removeEventListener('hashchange', verificarRotaAdmin);
-      window.removeEventListener('keydown', handleAtalhoAdmin);
       if (scrollTimerRef.current !== null) window.clearTimeout(scrollTimerRef.current);
       if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
     };
   }, []);
-
-  const handleFecharAdminModal = () => {
-    setAdminModalAberto(false);
-    if (typeof window !== 'undefined') {
-      const url = new URL(window.location.href);
-      let mudou = false;
-      if (url.hash.toLowerCase() === '#apuracao') {
-        url.hash = '';
-        mudou = true;
-      }
-      if (url.searchParams.has('apuracao')) {
-        url.searchParams.delete('apuracao');
-        mudou = true;
-      }
-      if (mudou) {
-        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
-      }
-    }
-  };
 
   const encontrarProximaCategoriaNaoVotada = (
     categoriaAtualId: string | null,
@@ -185,9 +145,7 @@ export default function App() {
     return null;
   };
 
-  const enviarCedulaParaFirestore = async (mapaVotos: Record<string, string>) => {
-    if (cedulaEnviadaRef.current) return;
-
+  const enviarCedulaParaDestinos = async (mapaVotos: Record<string, string>) => {
     const melhorLook = mapaVotos['melhor-look'];
     const melhorMaquiagem = mapaVotos['melhor-maquiagem'];
     const melhorPenteado = mapaVotos['melhor-penteado'];
@@ -196,6 +154,26 @@ export default function App() {
     if (!melhorLook || !melhorMaquiagem || !melhorPenteado || !melhorEvento || !melhorFotoCasual) {
       return;
     }
+
+    if (!planilhaEnviadaRef.current) {
+      planilhaEnviadaRef.current = true;
+      void enviarCedulaParaPlanilha({
+        timestamp: new Date().toISOString(),
+        idioma,
+        melhorLookId: melhorLook,
+        melhorLookTitulo: obterTituloCanonicoPt(melhorLook),
+        melhorMaquiagemId: melhorMaquiagem,
+        melhorMaquiagemTitulo: obterTituloCanonicoPt(melhorMaquiagem),
+        melhorPenteadoId: melhorPenteado,
+        melhorPenteadoTitulo: obterTituloCanonicoPt(melhorPenteado),
+        melhorEventoId: melhorEvento,
+        melhorEventoTitulo: obterTituloCanonicoPt(melhorEvento),
+        melhorFotoCasualId: melhorFotoCasual,
+        melhorFotoCasualTitulo: obterTituloCanonicoPt(melhorFotoCasual),
+      });
+    }
+
+    if (cedulaEnviadaRef.current) return;
 
     setErroEnvioFirestore(false);
     try {
@@ -226,17 +204,8 @@ export default function App() {
 
     dispararConfeteVoto();
 
-    void enviarVotoParaPlanilha({
-      categoriaId: categoria.id,
-      categoriaNome: categoria.nome,
-      itemId: item.id,
-      itemTitulo: item.titulo,
-      evento: item.evento,
-      timestamp: new Date().toISOString(),
-    });
-
     if (concluiuTodas) {
-      void enviarCedulaParaFirestore(novosVotosIds);
+      void enviarCedulaParaDestinos(novosVotosIds);
     }
 
     setToastMensagem(t.toastVoted(item.titulo));
@@ -457,7 +426,7 @@ export default function App() {
               votos={votosResolvidos}
               t={t}
               erroEnvio={erroEnvioFirestore}
-              onTentarReenviar={() => void enviarCedulaParaFirestore(votosIds)}
+              onTentarReenviar={() => void enviarCedulaParaDestinos(votosIds)}
             />
           )}
         </main>
@@ -602,12 +571,6 @@ export default function App() {
           t={t}
           onClose={() => setModalSelection(null)}
           onVotar={handleVotar}
-        />
-
-        {/* Painel administrativo restrito de apuração e exportação CSV (acesso invisível via #apuracao ou Ctrl+Shift+A) */}
-        <AdminResultsModal
-          isOpen={adminModalAberto}
-          onClose={handleFecharAdminModal}
         />
       </div>
     </MotionConfig>

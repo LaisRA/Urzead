@@ -67,10 +67,12 @@ export function obterYoutubeEmbedUrl(youtubeUrl: string): string | null {
 }
 
 /**
- * URL do Web App do Google Apps Script para envio automático dos votos.
- * Exemplo: "https://script.google.com/macros/s/SEU_DEPLOYMENT_ID/exec"
+ * URL do Web App do Google Apps Script para envio automático das cédulas completas.
+ * Configure via variável VITE_GOOGLE_SHEETS_WEBAPP_URL ou cole aqui quando publicar o Apps Script.
  */
-export const GOOGLE_SHEETS_WEBAPP_URL = '';
+export const GOOGLE_SHEETS_WEBAPP_URL: string =
+  import.meta.env.VITE_GOOGLE_SHEETS_WEBAPP_URL ||
+  'https://script.google.com/macros/s/AKfycbw71Fnzgg0GAXlJZ5siUfpspED5aTVJPAXWULXSCvxP3vNIOb6FJmhAy-Xwkh6QfK1a/exec';
 
 /** Redes sociais oficiais da Yoko Apasra */
 export interface RedeSocialLink {
@@ -156,13 +158,19 @@ export interface CategoriaVotacao {
   itens: ItemVotacao[];
 }
 
-export interface DadosVoto {
-  categoriaId: string;
-  categoriaNome: string;
-  itemId: string;
-  itemTitulo: string;
-  evento: string;
+export interface CedulaPlanilha {
   timestamp: string;
+  idioma: Idioma;
+  melhorLookId: string;
+  melhorLookTitulo: string;
+  melhorMaquiagemId: string;
+  melhorMaquiagemTitulo: string;
+  melhorPenteadoId: string;
+  melhorPenteadoTitulo: string;
+  melhorEventoId: string;
+  melhorEventoTitulo: string;
+  melhorFotoCasualId: string;
+  melhorFotoCasualTitulo: string;
 }
 
 /**
@@ -368,6 +376,35 @@ export const CATEGORIAS: CategoriaVotacaoRaw[] = [
         },
         imagem: '/assets/aistudio/Under_the_spell_of__gemspavilion___5c61bea7.jpg',
         imagemAlt: 'Yoko Apasra — Seda Rosa com Renda Gems Pavilion',
+      },
+      {
+        id: 'look-11',
+        titulo: {
+          pt: 'Seda Azul-Noite com Renda',
+          en: 'Midnight Navy Satin & Lace',
+          es: 'Seda Azul Noche con Encaje',
+          th: 'เดรสซาตินสีกรมท่าแต่งลูกไม้',
+        },
+        evento: {
+          pt: 'Central x Guerlain · #CentralxGuerlainxYoko',
+          en: 'Central x Guerlain · #CentralxGuerlainxYoko',
+          es: 'Central x Guerlain · #CentralxGuerlainxYoko',
+          th: 'Central x Guerlain · #CentralxGuerlainxYoko',
+        },
+        data: {
+          pt: '2026',
+          en: '2026',
+          es: '2026',
+          th: '2026',
+        },
+        detalhes: {
+          pt: 'Cetim azul-noite fluido com renda na cintura, pura elegância e presença hipnotizante.',
+          en: 'Flowing midnight satin with delicate waist lace, pure mesmerizing elegance.',
+          es: 'Satén azul noche fluido con encaje en la cintura, pura elegancia hipnotizante.',
+          th: 'เดรสซาตินสีกรมท่าพริ้วสวยแต่งลูกไม้ช่วงเอว สง่างามและมีเสน่ห์สะกดสายตา',
+        },
+        imagem: '/assets/aistudio/Yoko_252a1b1c.jpg',
+        imagemAlt: 'Yoko Apasra — Seda Azul-Noite com Renda Central x Guerlain',
       },
     ],
   },
@@ -1163,25 +1200,39 @@ export function obterCategoriasLocalizadas(idioma: Idioma): CategoriaVotacao[] {
 }
 
 /**
+ * Resolve o título canônico em português de um indicado pelo ID,
+ * garantindo contagem unificada na planilha independente do idioma do fã.
+ */
+export function obterTituloCanonicoPt(itemId: string): string {
+  for (const cat of CATEGORIAS) {
+    const found = cat.itens.find((item) => item.id === itemId);
+    if (found) return found.titulo.pt;
+  }
+  return itemId;
+}
+
+/**
  * ============================================================================
  * INTEGRAÇÃO PRONTA PARA GOOGLE SHEETS (GOOGLE APPS SCRIPT)
+ * Envia 1 linha completa por votação concluída (espelhando 1:1 o Firestore).
  * ============================================================================
  */
-export async function enviarVotoParaPlanilha(dadosVoto: DadosVoto): Promise<void> {
-  if (!GOOGLE_SHEETS_WEBAPP_URL.trim()) {
+export async function enviarCedulaParaPlanilha(cedula: CedulaPlanilha): Promise<void> {
+  const endpoint = GOOGLE_SHEETS_WEBAPP_URL.trim();
+  if (!endpoint || !endpoint.startsWith('https://')) {
     return;
   }
 
   try {
-    await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
+    await fetch(endpoint, {
       method: 'POST',
       mode: 'no-cors',
       headers: {
         'Content-Type': 'text/plain;charset=utf-8',
       },
-      body: JSON.stringify(dadosVoto),
+      body: JSON.stringify(cedula),
     });
   } catch (erro) {
-    console.warn('Não foi possível enviar o voto para o Google Sheets:', erro);
+    console.warn('Não foi possível enviar a cédula para o Google Sheets:', erro);
   }
 }
