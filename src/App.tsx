@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import {
   enviarCedulaParaPlanilha,
@@ -32,6 +32,22 @@ interface ModalSelection {
   itemId: string;
 }
 
+const SECRET_DASHBOARD_SLUG = 'dogadmfcapuracao';
+const AdminDashboard = lazy(() => import('./components/AdminDashboard'));
+
+function verificarRotaDashboardSecreta(): boolean {
+  if (typeof window === 'undefined') return false;
+  const pathnameLimpo = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  const hashLimpo = window.location.hash.replace(/^#\/?/, '').replace(/\/+$/, '').toLowerCase();
+  const params = new URLSearchParams(window.location.search);
+
+  return (
+    pathnameLimpo.endsWith(`/${SECRET_DASHBOARD_SLUG}`) ||
+    hashLimpo === SECRET_DASHBOARD_SLUG ||
+    params.has(SECRET_DASHBOARD_SLUG)
+  );
+}
+
 export default function App() {
   // Tema automático seguindo a preferência do dispositivo do usuário (Claro/Escuro)
   const [isDark, setIsDark] = useState(() =>
@@ -50,6 +66,9 @@ export default function App() {
   const [toastMensagem, setToastMensagem] = useState<string | null>(null);
   const [modalSelection, setModalSelection] = useState<ModalSelection | null>(null);
   const [erroEnvioFirestore, setErroEnvioFirestore] = useState(false);
+  const [modoDashboardAdmin, setModoDashboardAdmin] = useState<boolean>(() =>
+    verificarRotaDashboardSecreta()
+  );
 
   const scrollTimerRef = useRef<number | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -116,11 +135,27 @@ export default function App() {
   }, [idioma, t.pageTitle]);
 
   useEffect(() => {
+    const atualizarRotaDashboard = () => {
+      setModoDashboardAdmin(verificarRotaDashboardSecreta());
+    };
+
+    window.addEventListener('popstate', atualizarRotaDashboard);
+    window.addEventListener('hashchange', atualizarRotaDashboard);
+
     return () => {
+      window.removeEventListener('popstate', atualizarRotaDashboard);
+      window.removeEventListener('hashchange', atualizarRotaDashboard);
       if (scrollTimerRef.current !== null) window.clearTimeout(scrollTimerRef.current);
       if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
     };
   }, []);
+
+  const handleVoltarParaVotacao = () => {
+    if (typeof window !== 'undefined') {
+      window.history.replaceState(null, '', '/');
+    }
+    setModoDashboardAdmin(false);
+  };
 
   const encontrarProximaCategoriaNaoVotada = (
     categoriaAtualId: string | null,
@@ -278,6 +313,22 @@ export default function App() {
       </div>
     </div>
   );
+
+  if (modoDashboardAdmin) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <Suspense
+          fallback={
+            <div className="flex min-h-screen items-center justify-center bg-[#f6f9fc] text-sm font-medium text-[#475569] dark:bg-[#0b1220] dark:text-[#cbd5e1]">
+              Carregando painel...
+            </div>
+          }
+        >
+          <AdminDashboard onVoltarSite={handleVoltarParaVotacao} />
+        </Suspense>
+      </MotionConfig>
+    );
+  }
 
   return (
     <MotionConfig reducedMotion="user">
